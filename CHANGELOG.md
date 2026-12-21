@@ -4,6 +4,11 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 ### Added
+- Secrets in config files are masked: values of keys such as `password`, `api_key`, `client_secret` and `authToken` in YAML, JSON, TOML, INI, `.properties`, `.tfvars`, `.npmrc` and similar files, including docker-compose `- KEY=value` lists and YAML block values
+- Comments that start with `@secret` mask hard-coded secrets in code, in any language: on its own line or in a doc comment the marker masks the next line, after code it masks that line
+- New settings: `codeo.secretMask.enabled`, `codeo.secretMask.marker`, `codeo.secretMask.filePatterns` and `codeo.secretMask.keyPatterns`
+- Presentation mode also zooms the editor font, hides the minimap and closes the side bar, and can hide the activity bar; everything is restored when it stops (`codeo.presentation.*` settings)
+- Java annotations, Rust attributes and lifetimes, and Dockerfile instructions get their own colors
 - Codeo and Codeo Light color more of VS Code instead of falling back to its defaults:
   - Bracket pair colors, matching brackets and unexpected brackets
   - Indent guides, sticky scroll, inline suggestions (ghost text), info and hint squiggles, the lightbulb and Unicode highlights
@@ -13,7 +18,13 @@ All notable changes to this project will be documented in this file.
   - Files added in git (Explorer and Source Control)
 
 ### Fixed
+- Codeo Light: JSON string values, regular expressions, Markdown links, JSDoc parameter names, diff headers, SCSS `&` references and string interpolation were drawn in pale dark-theme colors that were hard to read on a white background; they now use readable light-theme colors
+- Java package and import paths are no longer shown as magenta italic keywords
 - Codeo Light now sets the colors it was missing compared with Codeo, so they match the theme instead of VS Code's defaults: git file colors in the Explorer and Source Control, changed text in diffs, merge conflict headers, breadcrumbs, the scrollbar, sidebar section headers, panel titles, unfocused tabs, status bar hover, the title bar, and button hover
+
+### Changed
+- `.env` masking settings now appear under **Secret Masking**, and presentation mode under its own **Presentation Mode** section; setting names are unchanged
+- The Show/Hide links, the hover and the eye button work in any file with masked secrets, not only `.env` files
 
 ## [1.3.0] - 2026-12-21
 ### Added

@@ -1,9 +1,16 @@
 /**
- * Masks values in .env files on screen. The file itself is never changed: each value's text is hidden
- * and a fixed mask is drawn in its place, so the value's length is not revealed either.
+ * Masks secrets on screen: every value in .env files, values of secret-looking keys in config files, and
+ * code marked with a comment such as `// @secret`. The file itself is never changed: each value's text is
+ * hidden and a fixed mask is drawn in its place, so the value's length is not revealed either.
  */
 import * as vscode from 'vscode';
 import { EnvValueSegment, findEnvValues, matchesFileName } from './env-file';
+import { DEFAULT_KEY_PATTERNS, findKeySecrets, findMarkedSecrets } from './secret-file';
+
+const DEFAULT_SECRET_FILES = [
+  '*.yaml', '*.yml', '*.json', '*.jsonc', '*.toml', '*.ini', '*.cfg', '*.conf', '*.properties',
+  '*.tfvars', '*.hcl', '.npmrc', '.pypirc', '.yarnrc', '.yarnrc.yml', 'credentials',
+];
 
 const SECTION = 'codeo';
 
@@ -13,6 +20,10 @@ interface MaskSettings {
   maskText: string;
   showToggleButtons: boolean;
   presentationMode: boolean;
+  secretsEnabled: boolean;
+  secretFilePatterns: string[];
+  secretKeyPatterns: string[];
+  secretMarker: string;
 }
 
 function readSettings(): MaskSettings {
@@ -23,6 +34,10 @@ function readSettings(): MaskSettings {
     maskText: config.get<string>('envMask.maskText', '••••••••') || '••••••••',
     showToggleButtons: config.get<boolean>('envMask.showToggleButtons', true),
     presentationMode: config.get<boolean>('presentationMode', false),
+    secretsEnabled: config.get<boolean>('secretMask.enabled', true),
+    secretFilePatterns: config.get<string[]>('secretMask.filePatterns', DEFAULT_SECRET_FILES),
+    secretKeyPatterns: config.get<string[]>('secretMask.keyPatterns', DEFAULT_KEY_PATTERNS),
+    secretMarker: config.get<string>('secretMask.marker', '@secret').trim(),
   };
 }
 
@@ -36,10 +51,12 @@ export class EnvMask implements vscode.CodeLensProvider, vscode.HoverProvider, v
   private readonly statusItem = vscode.window.createStatusBarItem(vscode.StatusBarAlignment.Right, 1000);
   private readonly disposables: vscode.Disposable[] = [];
   private refreshTimer: ReturnType<typeof setTimeout> | undefined;
+  /** Segments per document URI, recomputed only when the document's version changes. */
+  private readonly cache = new Map<string, { version: number; segments: EnvValueSegment[] }>();
 
   constructor() {
     this.statusItem.text = '$(lock) Presenting';
-    this.statusItem.tooltip = 'Codeo presentation mode is on: .env values stay hidden. Click to turn it off.';
+    this.statusItem.tooltip = 'Codeo presentation mode is on: secrets stay hidden. Click to turn it off.';
     this.statusItem.command = 'codeo.presentationMode.off';
 
     this.disposables.push(
@@ -56,13 +73,20 @@ export class EnvMask implements vscode.CodeLensProvider, vscode.HoverProvider, v
       vscode.window.onDidChangeVisibleTextEditors(() => this.refresh()),
       vscode.window.onDidChangeActiveTextEditor(() => this.updateContext()),
       vscode.workspace.onDidChangeTextDocument(e => {
-        if (this.isEnvDocument(e.document)) {
+        if (this.isEnvDocument(e.document) || this.settings.secretsEnabled) {
           this.scheduleRefresh();
         }
       }),
-      vscode.workspace.onDidCloseTextDocument(doc => this.revealed.delete(doc.uri.toString())),
+      vscode.workspace.onDidCloseTextDocument(doc => {
+        this.revealed.delete(doc.uri.toString());
+        this.cache.delete(doc.uri.toString());
+      }),
       vscode.workspace.onDidChangeConfiguration(e => {
-        if (e.affectsConfiguration(`${SECTION}.envMask`) || e.affectsConfiguration(`${SECTION}.presentationMode`)) {
+        if (
+          e.affectsConfiguration(`${SECTION}.envMask`) ||
+          e.affectsConfiguration(`${SECTION}.secretMask`) ||
+          e.affectsConfiguration(`${SECTION}.presentationMode`)
+        ) {
           this.onSettingsChanged();
         }
       }),
@@ -90,6 +114,7 @@ export class EnvMask implements vscode.CodeLensProvider, vscode.HoverProvider, v
       // Entering presentation mode hides everything that was revealed.
       this.revealed.clear();
     }
+    this.cache.clear();
     this.refresh();
     this.lensesChanged.fire();
   }
@@ -98,12 +123,55 @@ export class EnvMask implements vscode.CodeLensProvider, vscode.HoverProvider, v
     return this.settings.enabled && matchesFileName(document.uri.path, this.settings.filePatterns);
   }
 
+  /** Every masked span in a document: all .env values, or secret keys and `@secret`-marked code. */
   private values(document: vscode.TextDocument): EnvValueSegment[] {
-    const lines: string[] = [];
-    for (let i = 0; i < document.lineCount; i++) {
-      lines.push(document.lineAt(i).text);
+    const uri = document.uri.toString();
+    const cached = this.cache.get(uri);
+    if (cached && cached.version === document.version) {
+      return cached.segments;
     }
-    return findEnvValues(lines);
+    const segments = this.findValues(document);
+    this.cache.set(uri, { version: document.version, segments });
+    return segments;
+  }
+
+  private findValues(document: vscode.TextDocument): EnvValueSegment[] {
+    const isEnv = this.isEnvDocument(document);
+    const { secretsEnabled, secretFilePatterns, secretKeyPatterns, secretMarker } = this.settings;
+    if (!isEnv && !secretsEnabled) {
+      return [];
+    }
+    const text = document.getText();
+    // Very large files (generated JSON, logs) are skipped to keep typing fast; .env files never are.
+    if (!isEnv && text.length > 2_000_000) {
+      return [];
+    }
+    const isConfig = secretsEnabled && matchesFileName(document.uri.path, secretFilePatterns);
+    const hasMarker = secretsEnabled && secretMarker.length > 0 && text.includes(secretMarker);
+    if (!isEnv && !isConfig && !hasMarker) {
+      return [];
+    }
+    const lines = text.split(/\r?\n/);
+    if (isEnv) {
+      return findEnvValues(lines);
+    }
+    const segments = [
+      ...(isConfig ? findKeySecrets(lines, secretKeyPatterns) : []),
+      ...(hasMarker ? findMarkedSecrets(lines, secretMarker) : []),
+    ];
+    // A marked line that is also a secret key is masked once.
+    const seen = new Set<string>();
+    return segments
+      .filter(s => {
+        const id = `${s.line}:${s.start}`;
+        return seen.has(id) ? false : (seen.add(id), true);
+      })
+      .sort((a, b) => a.line - b.line || a.start - b.start);
+  }
+
+  /** Whether the document has anything Codeo masks. */
+  hasSecrets(document: vscode.TextDocument): boolean {
+    return this.isEnvDocument(document) || this.values(document).length > 0;
   }
 
   private revealedKeys(document: vscode.TextDocument): Set<string> {
@@ -122,7 +190,7 @@ export class EnvMask implements vscode.CodeLensProvider, vscode.HoverProvider, v
 
   private refresh(): void {
     for (const editor of vscode.window.visibleTextEditors) {
-      if (!this.isEnvDocument(editor.document)) {
+      if (!this.hasSecrets(editor.document)) {
         editor.setDecorations(this.decoration, []);
         continue;
       }
@@ -139,13 +207,15 @@ export class EnvMask implements vscode.CodeLensProvider, vscode.HoverProvider, v
   private updateContext(): void {
     const editor = vscode.window.activeTextEditor;
     const isEnv = !!editor && this.isEnvDocument(editor.document);
+    const hasSecrets = !!editor && this.hasSecrets(editor.document);
     let allRevealed = false;
-    if (editor && isEnv) {
+    if (editor && hasSecrets) {
       const revealed = this.revealedKeys(editor.document);
       const keys = new Set(this.values(editor.document).map(segment => segment.key));
       allRevealed = keys.size > 0 && [...keys].every(key => revealed.has(key));
     }
     void vscode.commands.executeCommand('setContext', 'codeo.envMask.isEnvFile', isEnv);
+    void vscode.commands.executeCommand('setContext', 'codeo.secretMask.hasSecrets', hasSecrets);
     void vscode.commands.executeCommand('setContext', 'codeo.envMask.allRevealed', allRevealed);
     void vscode.commands.executeCommand('setContext', 'codeo.presentationMode', this.settings.presentationMode);
   }
@@ -155,12 +225,16 @@ export class EnvMask implements vscode.CodeLensProvider, vscode.HoverProvider, v
    * file-wide actions on the first line. Unlike inlay hints, CodeLens links work with a plain click.
    */
   provideCodeLenses(document: vscode.TextDocument): vscode.CodeLens[] {
-    if (!this.isEnvDocument(document) || !this.settings.showToggleButtons) {
+    if (!this.settings.showToggleButtons || !this.hasSecrets(document)) {
       return [];
     }
     const uri = document.uri.toString();
     const top = new vscode.Range(0, 0, 0, 0);
+    const isEnv = this.isEnvDocument(document);
     if (this.settings.presentationMode) {
+      if (!isEnv) {
+        return [];
+      }
       return [
         new vscode.CodeLens(top, {
           title: 'Presentation mode: values stay hidden',
@@ -175,20 +249,22 @@ export class EnvMask implements vscode.CodeLensProvider, vscode.HoverProvider, v
     const keys = new Set(values.map(segment => segment.key));
     const allRevealed = keys.size > 0 && [...keys].every(key => revealed.has(key));
     const lenses: vscode.CodeLens[] = [];
-    if (keys.size > 0) {
+    if (isEnv && keys.size > 0) {
       lenses.push(
         new vscode.CodeLens(top, allRevealed
           ? { title: 'Hide all', tooltip: 'Hide every value in this file', command: 'codeo.envMask.hideAll', arguments: [uri] }
           : { title: 'Show all', tooltip: 'Show every value in this file', command: 'codeo.envMask.showAll', arguments: [uri] }),
       );
     }
-    lenses.push(
-      new vscode.CodeLens(top, {
-        title: 'Start presentation mode',
-        tooltip: 'Hide every .env value and turn off the show buttons until you stop it',
-        command: 'codeo.presentationMode.on',
-      }),
-    );
+    if (isEnv) {
+      lenses.push(
+        new vscode.CodeLens(top, {
+          title: 'Start presentation mode',
+          tooltip: 'Hide every secret and turn off the show buttons until you stop it',
+          command: 'codeo.presentationMode.on',
+        }),
+      );
+    }
 
     // One Show/Hide toggle above the line where each value starts.
     const seen = new Set<number>();
@@ -212,7 +288,7 @@ export class EnvMask implements vscode.CodeLensProvider, vscode.HoverProvider, v
 
   /** A hover on a value with a link to show or hide it, for when CodeLens is turned off. */
   provideHover(document: vscode.TextDocument, position: vscode.Position): vscode.Hover | undefined {
-    if (!this.isEnvDocument(document) || !this.settings.showToggleButtons || this.settings.presentationMode) {
+    if (!this.settings.showToggleButtons || this.settings.presentationMode || !this.hasSecrets(document)) {
       return undefined;
     }
     const segment = this.values(document).find(
@@ -249,11 +325,11 @@ export class EnvMask implements vscode.CodeLensProvider, vscode.HoverProvider, v
     const document = uri
       ? vscode.workspace.textDocuments.find(doc => doc.uri.toString() === uri)
       : vscode.window.activeTextEditor?.document;
-    if (!document || !this.isEnvDocument(document)) {
+    if (!document || !this.hasSecrets(document)) {
       return;
     }
     if (reveal && this.settings.presentationMode) {
-      void vscode.window.showInformationMessage('Codeo presentation mode is on, so .env values stay hidden.');
+      void vscode.window.showInformationMessage('Codeo presentation mode is on, so secrets stay hidden.');
       return;
     }
     const key = document.uri.toString();

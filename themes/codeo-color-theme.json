@@ -2027,6 +2027,58 @@
       "settings": {
         "foreground": "#7fdbca"
       }
+    },
+    {
+      "name": "Java Annotations",
+      "scope": [
+        "storage.type.annotation.java",
+        "punctuation.definition.annotation.java"
+      ],
+      "settings": {
+        "foreground": "#6CC0FF"
+      }
+    },
+    {
+      "name": "Java Package and Import Paths",
+      "scope": [
+        "storage.modifier.package.java",
+        "storage.modifier.import.java",
+        "storage.modifier.package.java punctuation.separator.java",
+        "storage.modifier.import.java punctuation.separator.java"
+      ],
+      "settings": {
+        "foreground": "#d6deeb",
+        "fontStyle": ""
+      }
+    },
+    {
+      "name": "Rust Attributes",
+      "scope": [
+        "meta.attribute.rust",
+        "punctuation.definition.attribute.rust",
+        "punctuation.brackets.attribute.rust"
+      ],
+      "settings": {
+        "foreground": "#6CC0FF"
+      }
+    },
+    {
+      "name": "Rust Lifetimes",
+      "scope": [
+        "entity.name.type.lifetime.rust",
+        "punctuation.definition.lifetime.rust"
+      ],
+      "settings": {
+        "foreground": "#ffcb8b",
+        "fontStyle": "italic"
+      }
+    },
+    {
+      "name": "Dockerfile Instructions",
+      "scope": "keyword.other.special-method.dockerfile",
+      "settings": {
+        "foreground": "#EC7FFF"
+      }
     }
   ]
 }

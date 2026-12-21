@@ -45,6 +45,9 @@ import { HTMLTokenColorConfig } from './configs/token-colors/html/html-token-col
 import * as fs from 'fs';
 import * as path from 'path';
 import { CssTokenColorConfig } from './configs/token-colors/css/css-token-color.config';
+import { JavaTokenColorConfig } from './configs/token-colors/java/java-token-color.config';
+import { RustTokenColorConfig } from './configs/token-colors/rust/rust-token-color.config';
+import { DockerfileTokenColorConfig } from './configs/token-colors/dockerfile/dockerfile-token-color.config';
 
 type Settings = Record<string, unknown>;
 type TokenRule = { name?: string; scope?: string | string[]; settings: Settings };
@@ -116,6 +119,9 @@ function buildTheme({ theme, type, name, outFile, fontStyleOverride }: {
     new ClojureTokenColorConfig(theme, fontStyle),
     new HTMLTokenColorConfig(theme, fontStyle),
     new CoffeeScriptTokenColorConfig(theme, fontStyle),
+    new JavaTokenColorConfig(theme, fontStyle),
+    new RustTokenColorConfig(theme, fontStyle),
+    new DockerfileTokenColorConfig(theme, fontStyle),
   ];
 
   // Collect colors

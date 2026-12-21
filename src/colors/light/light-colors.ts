@@ -2,6 +2,7 @@ import type { Palette } from '../palette';
 
 // Light variant. Values come from the light theme as shipped before the
 // TypeScript migration; null leaves a color to VS Code's light default.
+// Syntax colors should reach 4.5:1 contrast on the editor background (#FBFBFB).
 export const LightColors: Palette = {
   foreground: '#403f53',
   background: null,
@@ -206,7 +207,7 @@ export const LightColors: Palette = {
   statusBarNoFolderForeground: '#403f53',
   titleBarInactiveForeground: '#403f5399',
   // Markup colors
-  markupChanged: '#a2bffc',
+  markupChanged: '#3b61b0',
 
   // Comments
   comment: '#989fb1',
@@ -226,7 +227,7 @@ export const LightColors: Palette = {
   builtInConstant: '#4876d6',
   userDefinedConstant: '#4876d6',
   constantCharacterEscape: '#aa0982',
-  regExpString: '#5ca7e4',
+  regExpString: '#3b61b0',
   variable: '#4876d6',
 
   commaInFunctions: '#5f7e97',
@@ -257,7 +258,7 @@ export const LightColors: Palette = {
   keywordOperatorIncrement: '#994cc3',
   keywordOperatorTernary: '#994cc3',
 
-  object: '#cdebf7',
+  object: '#403f53',
   null: '#bc5454',
   metaBrace: '#403f53',
   metaDelimiterPeriod: '#994cc3',
@@ -268,10 +269,10 @@ export const LightColors: Palette = {
   booleanFalse: '#bc5454',
   booleanTrue: '#0c7d43',
 
-  objectComma: '#ffffff',
+  objectComma: '#403f53',
   variableParameterFunction: '#0c969b',
   supportTypePropertyNameAndEntityTags: '#0c969b',
-  entityNameTagReferenceInStylesheets: '#57eaf1',
+  entityNameTagReferenceInStylesheets: '#994cc3',
   constantOtherColorRGBValuePunctuationDefinition: '#aa0982',
   constantOtherColor: '#aa0982',
   keywordOtherUnit: '#aa0982',
@@ -298,7 +299,7 @@ export const LightColors: Palette = {
   variableLanguage: '#0c969b',
   supportVariableProperty: '#0c969b',
   variableFunction: '#4876d6',
-  variableInterpolation: '#ec5f67',
+  variableInterpolation: '#bc5454',
   metaFunctionCall: '#4876d6',
   punctuationSectionEmbedded: '#d3423e',
   punctuationTweaks: '#403f53',
@@ -361,13 +362,13 @@ export const LightColors: Palette = {
   javascriptTerminator: '#403f53',
   javascriptMetaPunctuationDefinition: '#403f53',
   entityNamesInCodeDocumentations: '#5f7e97',
-  otherVariablesInCodeDocumentations: '#78ccf0',
+  otherVariablesInCodeDocumentations: '#3b61b0',
 
   // JavaScript module imports and exports
   jsModuleImportsExports: '#403f53',
 
   // JavaScript Variable Parameter Function
-  jsVariableParameterFunction: '#7986e7',
+  jsVariableParameterFunction: '#7a3ea8',
 
   // JavaScript[React] Variable Other Object
   jsReactVariableOtherObject: '#403f53',
@@ -390,7 +391,7 @@ export const LightColors: Palette = {
   jsonSupportConstants: '#4876d6',
 
   // JSON Property values (string)
-  jsonPropertyValuesString: '#c789d6',
+  jsonPropertyValuesString: '#994cc3',
 
   // Strings in JSON values
   jsonStringsInValues: '#0c969b',
@@ -401,7 +402,7 @@ export const LightColors: Palette = {
   // JavaScript Other Variable
   jsOtherVariable: '#0c969b',
   jsEntityNamesInCodeDocumentations: '#5f7e97',
-  jsOtherVariablesInCodeDocumentations: '#78ccf0',
+  jsOtherVariablesInCodeDocumentations: '#3b61b0',
   jsSupportClassComponent: '#aa0982',
   jsTextNestedInReactTags: '#403f53',
 
@@ -424,7 +425,7 @@ export const LightColors: Palette = {
   markdownBold: '#4876d6',
   markdownQuote: '#697098',
   markdownRawCode: '#0c969b',
-  markdownLinks: '#ff869a',
+  markdownLinks: '#994cc3',
   markdownLinkTitleDescription: '#403f53',
   markdownPunctuation: '#4876d6',
   markdownMetaDataPunctuation: '#0c969b',
@@ -470,6 +471,13 @@ export const LightColors: Palette = {
   markupInsertedDiff: '#4876d6ff',
   attributeNameForCss: '#aa0982',
 
+
+  // Java, Rust and Dockerfile
+  javaAnnotation: '#4876d6',
+  javaPackagePath: '#403f53',
+  rustAttribute: '#4876d6',
+  rustLifetime: '#111111',
+  dockerfileInstruction: '#994cc3',
 
   // Newer editor and workbench UI
   // Bracket pairs

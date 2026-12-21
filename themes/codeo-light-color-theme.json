@@ -412,7 +412,7 @@
       "name": "Object",
       "scope": "object",
       "settings": {
-        "foreground": "#cdebf7"
+        "foreground": "#403f53"
       }
     },
     {
@@ -466,7 +466,7 @@
         "string.regexp keyword.other"
       ],
       "settings": {
-        "foreground": "#5ca7e4"
+        "foreground": "#3b61b0"
       }
     },
     {
@@ -675,7 +675,7 @@
       "name": "Object Comma",
       "scope": "object.comma",
       "settings": {
-        "foreground": "#ffffff"
+        "foreground": "#403f53"
       }
     },
     {
@@ -703,7 +703,7 @@
       "name": "Entity Name tag reference in stylesheets",
       "scope": "meta.property-list entity.name.tag.reference",
       "settings": {
-        "foreground": "#57eaf1"
+        "foreground": "#994cc3"
       }
     },
     {
@@ -901,7 +901,7 @@
       "name": "Variable Interpolation",
       "scope": "variable.interpolation",
       "settings": {
-        "foreground": "#ec5f67"
+        "foreground": "#bc5454"
       }
     },
     {
@@ -1045,7 +1045,7 @@
         "meta.diff.header.to-file"
       ],
       "settings": {
-        "foreground": "#a2bffc",
+        "foreground": "#3b61b0",
         "fontStyle": "italic"
       }
     },
@@ -1114,7 +1114,7 @@
         "markup.underline.link.image.markdown"
       ],
       "settings": {
-        "foreground": "#ff869a"
+        "foreground": "#994cc3"
       }
     },
     {
@@ -1505,7 +1505,7 @@
         "variable.other.phpdoc"
       ],
       "settings": {
-        "foreground": "#78ccf0"
+        "foreground": "#3b61b0"
       }
     },
     {
@@ -1552,7 +1552,7 @@
       "name": "JavaScript Variable Parameter Function",
       "scope": "variable.parameter.function.js",
       "settings": {
-        "foreground": "#7986e7"
+        "foreground": "#7a3ea8"
       }
     },
     {
@@ -1629,7 +1629,7 @@
         "variable.other.phpdoc"
       ],
       "settings": {
-        "foreground": "#78ccf0"
+        "foreground": "#3b61b0"
       }
     },
     {
@@ -1719,7 +1719,7 @@
       "name": "JSON Property values (string)",
       "scope": "meta.structure.dictionary.value.json string.quoted.double",
       "settings": {
-        "foreground": "#c789d6"
+        "foreground": "#994cc3"
       }
     },
     {
@@ -2029,6 +2029,58 @@
       "scope": "variable.assignment.coffee",
       "settings": {
         "foreground": "#0c969b"
+      }
+    },
+    {
+      "name": "Java Annotations",
+      "scope": [
+        "storage.type.annotation.java",
+        "punctuation.definition.annotation.java"
+      ],
+      "settings": {
+        "foreground": "#4876d6"
+      }
+    },
+    {
+      "name": "Java Package and Import Paths",
+      "scope": [
+        "storage.modifier.package.java",
+        "storage.modifier.import.java",
+        "storage.modifier.package.java punctuation.separator.java",
+        "storage.modifier.import.java punctuation.separator.java"
+      ],
+      "settings": {
+        "foreground": "#403f53",
+        "fontStyle": ""
+      }
+    },
+    {
+      "name": "Rust Attributes",
+      "scope": [
+        "meta.attribute.rust",
+        "punctuation.definition.attribute.rust",
+        "punctuation.brackets.attribute.rust"
+      ],
+      "settings": {
+        "foreground": "#4876d6"
+      }
+    },
+    {
+      "name": "Rust Lifetimes",
+      "scope": [
+        "entity.name.type.lifetime.rust",
+        "punctuation.definition.lifetime.rust"
+      ],
+      "settings": {
+        "foreground": "#111111",
+        "fontStyle": "italic"
+      }
+    },
+    {
+      "name": "Dockerfile Instructions",
+      "scope": "keyword.other.special-method.dockerfile",
+      "settings": {
+        "foreground": "#994cc3"
       }
     }
   ]

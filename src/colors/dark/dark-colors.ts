@@ -469,6 +469,13 @@ export const DarkColors = {
   attributeNameForCss: '#F78C6C',
 
 
+  // Java, Rust and Dockerfile
+  javaAnnotation: '#6CC0FF',
+  javaPackagePath: '#d6deeb',
+  rustAttribute: '#6CC0FF',
+  rustLifetime: '#ffcb8b',
+  dockerfileInstruction: '#EC7FFF',
+
   // Newer editor and workbench UI
   // Bracket pairs
   editorBracketHighlightForeground1: '#FFEB95',

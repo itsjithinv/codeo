@@ -20,7 +20,9 @@
     "env",
     "secrets",
     "presentation",
-    "TODO"
+    "TODO",
+    "api keys",
+    "screen sharing"
   ],
   "scripts": {
     "build": "ts-node src/build-theme.ts && ts-node src/build-grammars.ts && npm run bundle",
@@ -84,14 +86,14 @@
     "commands": [
       {
         "command": "codeo.envMask.showAll",
-        "title": "Show All .env Values",
+        "title": "Show All Secrets in This File",
         "category": "Codeo",
         "icon": "$(eye)",
         "enablement": "!codeo.presentationMode"
       },
       {
         "command": "codeo.envMask.hideAll",
-        "title": "Hide All .env Values",
+        "title": "Hide All Secrets in This File",
         "category": "Codeo",
         "icon": "$(eye-closed)"
       },
@@ -120,7 +122,7 @@
       },
       {
         "command": "codeo.envMask.toggleValue",
-        "title": "Toggle .env Value",
+        "title": "Toggle Secret",
         "category": "Codeo"
       }
     ],
@@ -128,38 +130,38 @@
       "editor/title": [
         {
           "command": "codeo.envMask.showAll",
-          "when": "codeo.envMask.isEnvFile && !codeo.envMask.allRevealed && !codeo.presentationMode",
+          "when": "codeo.secretMask.hasSecrets && !codeo.envMask.allRevealed && !codeo.presentationMode",
           "group": "navigation@1"
         },
         {
           "command": "codeo.envMask.hideAll",
-          "when": "codeo.envMask.isEnvFile && codeo.envMask.allRevealed && !codeo.presentationMode",
+          "when": "codeo.secretMask.hasSecrets && codeo.envMask.allRevealed && !codeo.presentationMode",
           "group": "navigation@1"
         },
         {
           "command": "codeo.presentationMode.off",
-          "when": "codeo.envMask.isEnvFile && codeo.presentationMode",
+          "when": "codeo.secretMask.hasSecrets && codeo.presentationMode",
           "group": "navigation@1"
         },
         {
           "command": "codeo.presentationMode.on",
-          "when": "codeo.envMask.isEnvFile && !codeo.presentationMode",
+          "when": "codeo.secretMask.hasSecrets && !codeo.presentationMode",
           "group": "codeo@1"
         },
         {
           "command": "codeo.openSettings",
-          "when": "codeo.envMask.isEnvFile",
+          "when": "codeo.secretMask.hasSecrets",
           "group": "codeo@2"
         }
       ],
       "commandPalette": [
         {
           "command": "codeo.envMask.showAll",
-          "when": "codeo.envMask.isEnvFile && !codeo.presentationMode"
+          "when": "codeo.secretMask.hasSecrets && !codeo.presentationMode"
         },
         {
           "command": "codeo.envMask.hideAll",
-          "when": "codeo.envMask.isEnvFile"
+          "when": "codeo.secretMask.hasSecrets"
         },
         {
           "command": "codeo.presentationMode.on",
@@ -177,7 +179,7 @@
     },
     "configuration": [
       {
-        "title": ".env Masking",
+        "title": "Secret Masking",
         "order": 1,
         "properties": {
           "codeo.envMask.enabled": {
@@ -186,24 +188,18 @@
             "order": 1,
             "markdownDescription": "Hide the values in `.env` files behind a mask. Only what is drawn on screen changes; the file itself is never modified."
           },
-          "codeo.presentationMode": {
-            "type": "boolean",
-            "default": false,
-            "order": 2,
-            "markdownDescription": "Presentation mode: keep every `.env` value hidden. The eye buttons and **Show All** are turned off, and values revealed earlier are hidden again. Also available as **Codeo: Start Presentation Mode** and from the status bar."
-          },
           "codeo.envMask.showToggleButtons": {
             "type": "boolean",
             "default": true,
-            "order": 3,
-            "markdownDescription": "Show a clickable **Show**/**Hide** toggle above each value, and **Show all**/**Hide all** and **Start presentation mode** above the first line. These are CodeLens links, so they also need `#editor.codeLens#`. Hovering a value always offers a show/hide link."
+            "order": 2,
+            "markdownDescription": "Show a clickable **Show**/**Hide** toggle above each masked value, and in `.env` files **Show all**/**Hide all** and **Start presentation mode** above the first line. These are CodeLens links, so they also need `#editor.codeLens#`. Hovering a value always offers a show/hide link."
           },
           "codeo.envMask.maskText": {
             "type": "string",
             "default": "••••••••",
             "minLength": 1,
-            "order": 4,
-            "markdownDescription": "Text shown in place of each value. Every value shows the same text, so its length is not revealed."
+            "order": 3,
+            "markdownDescription": "Text shown in place of each masked value, in `.env` files and elsewhere. Every value shows the same text, so its length is not revealed."
           },
           "codeo.envMask.filePatterns": {
             "type": "array",
@@ -215,14 +211,111 @@
               ".env.*",
               "*.env"
             ],
-            "order": 5,
+            "order": 4,
             "markdownDescription": "File names whose values are masked. Matched against the file name only, with `*` and `?` wildcards; case is ignored."
+          },
+          "codeo.secretMask.enabled": {
+            "type": "boolean",
+            "default": true,
+            "order": 5,
+            "markdownDescription": "Mask secrets outside `.env` files: values of secret-looking keys in config files (see `#codeo.secretMask.filePatterns#` and `#codeo.secretMask.keyPatterns#`), and code marked with `#codeo.secretMask.marker#` in a comment, in any language."
+          },
+          "codeo.secretMask.marker": {
+            "type": "string",
+            "default": "@secret",
+            "order": 6,
+            "markdownDescription": "Comment marker for secrets in code. In a comment on its own line or in a doc comment, it masks the next line of code; after code, it masks that line. Strings on the line are masked, or else the value after `=` or `:`.\n\n```ts\n// @secret\nconst apiKey = \"sk-123\";\nconst token = \"abc\"; // @secret\n```"
+          },
+          "codeo.secretMask.filePatterns": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "default": [
+              "*.yaml",
+              "*.yml",
+              "*.json",
+              "*.jsonc",
+              "*.toml",
+              "*.ini",
+              "*.cfg",
+              "*.conf",
+              "*.properties",
+              "*.tfvars",
+              "*.hcl",
+              ".npmrc",
+              ".pypirc",
+              ".yarnrc",
+              ".yarnrc.yml",
+              "credentials"
+            ],
+            "order": 7,
+            "markdownDescription": "Config files in which values of secret-looking keys are masked. Patterns match the file name; `*` matches any characters."
+          },
+          "codeo.secretMask.keyPatterns": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "default": [
+              "*password*",
+              "*passwd*",
+              "*passphrase*",
+              "*secret*",
+              "*token",
+              "*apikey*",
+              "*privatekey*",
+              "*accesskey*",
+              "*credential*",
+              "*connectionstring*",
+              "auth"
+            ],
+            "order": 8,
+            "markdownDescription": "Key names whose values are masked in config files. Case and the separators `_`, `-` and `.` are ignored, so `*apikey*` matches `API_KEY`, `apiKey` and `api-key`. `*` matches any characters."
+          }
+        }
+      },
+      {
+        "title": "Presentation Mode",
+        "order": 2,
+        "properties": {
+          "codeo.presentationMode": {
+            "type": "boolean",
+            "default": false,
+            "order": 1,
+            "markdownDescription": "Presentation mode: keep every secret hidden, in `.env` files, config files and `@secret`-marked code. The show links, eye buttons and **Show All** are turned off, values revealed earlier are hidden again, and the editor is set up for screen sharing as chosen below. Also available as **Codeo: Start Presentation Mode** and from the status bar."
+          },
+          "codeo.presentation.fontZoom": {
+            "type": "integer",
+            "default": 2,
+            "minimum": 0,
+            "maximum": 10,
+            "order": 2,
+            "markdownDescription": "How many steps to zoom the editor font in while presenting, as **View: Editor Font Zoom In** does. `0` keeps the size. The zoom is reset when you stop."
+          },
+          "codeo.presentation.hideMinimap": {
+            "type": "boolean",
+            "default": true,
+            "order": 3,
+            "markdownDescription": "Hide the minimap while presenting. Your `#editor.minimap.enabled#` setting is restored when you stop."
+          },
+          "codeo.presentation.hideSideBar": {
+            "type": "boolean",
+            "default": true,
+            "order": 4,
+            "markdownDescription": "Close the Primary Side Bar while presenting, and open it again when you stop."
+          },
+          "codeo.presentation.hideActivityBar": {
+            "type": "boolean",
+            "default": false,
+            "order": 5,
+            "markdownDescription": "Hide the Activity Bar while presenting. Your `#workbench.activityBar.location#` setting is restored when you stop."
           }
         }
       },
       {
         "title": "Theme",
-        "order": 2,
+        "order": 3,
         "properties": {
           "codeo.italics": {
             "type": "boolean",
@@ -246,7 +339,7 @@
       },
       {
         "title": "Dark Theme Colors",
-        "order": 3,
+        "order": 4,
         "properties": {
           "codeo.darkColors.fixmeTag": {
             "type": "string",
@@ -324,7 +417,7 @@
       },
       {
         "title": "Light Theme Colors",
-        "order": 4,
+        "order": 5,
         "properties": {
           "codeo.lightColors.fixmeTag": {
             "type": "string",

@@ -1,13 +1,15 @@
 /**
- * Codeo's extension code: .env value masking with presentation mode, and the codeo.* theme settings.
+ * Codeo's extension code: secret masking (.env files, config files and @secret-marked code), presentation
+ * mode, and the codeo.* theme settings.
  * The color themes themselves need no code; this only adds behaviour on top. Uses only the VS Code API,
  * so the same code runs in desktop VS Code and in the browser (vscode.dev, github.dev).
  */
 import * as vscode from 'vscode';
 import { EnvMask } from './env-mask';
+import { PresentationLayout } from './presentation-layout';
 import { ThemeCustomizations } from './theme-customizations';
 
-/** Settings that change the theme overrides; the .env settings are handled by EnvMask. */
+/** Settings that change the theme overrides; masking and presentation settings are handled by their classes. */
 const THEME_SETTINGS = ['codeo.italics', 'codeo.commentTags', 'codeo.booleans', 'codeo.darkColors', 'codeo.lightColors'];
 
 export function activate(context: vscode.ExtensionContext): void {
@@ -15,6 +17,7 @@ export function activate(context: vscode.ExtensionContext): void {
 
   context.subscriptions.push(
     new EnvMask(),
+    new PresentationLayout(context),
     vscode.commands.registerCommand('codeo.openSettings', () =>
       vscode.commands.executeCommand('workbench.action.openSettings', `@ext:${context.extension.id}`),
     ),
