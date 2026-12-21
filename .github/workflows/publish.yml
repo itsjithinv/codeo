@@ -4,7 +4,7 @@
 #
 # VS Code Marketplace: trusted publishing (OIDC), no token needed. The publisher
 #   JithinVijayan has a trusted publishing policy for this repository and this
-#   workflow file (publish.yml).
+#   workflow file (publish.yml), restricted to the GitHub environment "production".
 # Open VSX: needs the repository secret OVSX_PAT (an Open VSX access token).
 
 name: Publish
@@ -26,6 +26,8 @@ concurrency:
 jobs:
   publish:
     runs-on: ubuntu-latest
+    # Must match the Environment in the Marketplace trusted publishing policy.
+    environment: production
     steps:
       - name: Check out
         uses: actions/checkout@v4
