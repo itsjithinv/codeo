@@ -69,14 +69,7 @@ Only the tag word is colored, and only inside comments, in about 70 languages. T
 
 Values in `.env` files are shown as `••••••••`. Keys and comments stay visible, and the file itself is never changed. Every value gets the same mask, so its length isn't revealed either.
 
-```
-Show all | Start presentation mode
-# Database
-Show
-DB_HOST=••••••••
-Show
-DB_PASSWORD=•••••••• # rotate monthly
-```
+![A .env file in Codeo with every value masked except DB_PASSWORD, which was revealed with its Show link](resouces/env-masking.png)
 
 - **One value:** click **Show** above it. It changes to **Hide**; click again to mask the value. You can also hover the value and click the link.
 - **All values:** click **Show all** above the first line (it changes to **Hide all**), or use the eye button in the editor title bar.
