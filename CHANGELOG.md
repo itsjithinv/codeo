@@ -2,7 +2,7 @@
 
 All notable changes to this project will be documented in this file.
 
-## [Unreleased]
+## [1.5.0] - 2026-12-22
 ### Added
 - **Codeo Midnight** and **Codeo Midnight (No Italics)**: Codeo's syntax colors on true black, for OLED screens. The editor, side bar, panels and status bar are pure black, and menus, Quick Open and other floating widgets use near-black surfaces. The `codeo.darkColors.*` and `codeo.italics` settings apply to them too.
 
