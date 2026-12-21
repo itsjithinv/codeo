@@ -238,6 +238,13 @@
       }
     },
     {
+      "name": "Type name",
+      "scope": "entity.name.type",
+      "settings": {
+        "foreground": "#111111"
+      }
+    },
+    {
       "name": "Boolean (false)",
       "scope": "constant.language.boolean.false",
       "settings": {

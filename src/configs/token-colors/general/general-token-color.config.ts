@@ -79,6 +79,15 @@ export class GeneralTokenColorConfig extends AbstractTokenColorsConfig {
         },
       },
       {
+        // Fallback for grammars without a language-specific type rule (e.g. Kotlin
+        // return and parameter types). More specific language rules still win.
+        name: 'Type name',
+        scope: 'entity.name.type',
+        settings: {
+          foreground: this.theme.className,
+        },
+      },
+      {
         name: 'Boolean (false)',
         scope: 'constant.language.boolean.false',
         settings: {
