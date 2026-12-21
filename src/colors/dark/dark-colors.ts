@@ -87,7 +87,7 @@ export const DarkColors = {
   editorHoverHighlightBackground: '#7e57c25a',
   editorLineHighlightBackground: '#0003',
   editorRangeHighlightBackground: '#7e57c25a',
-  editorIndentGuideBackground: null,
+  editorIndentGuideBackground: '#5e81ce26',
   editorRulerForeground: '#5e81ce52',
   editorCodeLensForeground: '#5e82ceb4',
   editorOverviewRulerCurrentContentForeground: '#7e57c2',
@@ -193,8 +193,8 @@ export const DarkColors = {
   gitDecorationConflictingResourceForeground: '#ffeb95cc',
   editorFindRangeHighlightBackground: null,
   editorLineHighlightBorder: null,
-  editorLinkActiveForeground: null,
-  editorWhitespaceForeground: null,
+  editorLinkActiveForeground: '#6CC0FF',
+  editorWhitespaceForeground: '#5e81ce40',
   editorErrorBorder: null,
   editorWarningBorder: null,
   mergeCurrentContentBackground: null,
@@ -467,6 +467,86 @@ export const DarkColors = {
   markupDeletedDiff: '#EF535090',
   markupInsertedDiff: '#c5e478ff',
   attributeNameForCss: '#F78C6C',
+
+
+  // Newer editor and workbench UI
+  // Bracket pairs
+  editorBracketHighlightForeground1: '#FFEB95',
+  editorBracketHighlightForeground2: '#EC7FFF',
+  editorBracketHighlightForeground3: '#6CC0FF',
+  editorBracketHighlightUnexpectedBracketForeground: '#EF5350',
+  editorBracketMatchBackground: '#5f7e9733',
+  editorBracketMatchBorder: '#5f7e97',
+  // Indent guides
+  editorIndentGuideBackground1: '#5e81ce26',
+  editorIndentGuideActiveBackground1: '#5e81ce80',
+  // Sticky scroll
+  editorStickyScrollBackground: '#011627',
+  editorStickyScrollHoverBackground: '#0b2942',
+  editorStickyScrollShadow: '#010b14',
+  // Inline suggestions, hints and markers
+  editorGhostTextForeground: '#5f7e97',
+  editorInfoForeground: '#6CC0FF',
+  editorHintForeground: '#7fdbca',
+  editorLightBulbForeground: '#FFCA28',
+  editorLightBulbAutoFixForeground: '#6CC0FF',
+  editorUnicodeHighlightBorder: '#FFCA28',
+  // Minimap
+  minimapFindMatchHighlight: '#6CC0FF80',
+  minimapSelectionHighlight: '#5f7e97cc',
+  minimapGutterAddedBackground: '#9CCC65',
+  minimapGutterModifiedBackground: '#e2b93d',
+  minimapGutterDeletedBackground: '#EF5350',
+  // Diff editor lines
+  diffEditorInsertedLineBackground: '#99b76d12',
+  diffEditorRemovedLineBackground: '#ef53501a',
+  gitDecorationAddedResourceForeground: '#c5e478ff',
+  // Menus
+  menuBackground: '#0b2942',
+  menuForeground: '#d6deeb',
+  menuSelectionBackground: '#234d708c',
+  menuSelectionForeground: '#ffffff',
+  menuSeparatorBackground: '#5f7e9766',
+  menuBorder: '#122d42',
+  // Command Palette and command center
+  quickInputBackground: '#021320',
+  quickInputForeground: '#d6deeb',
+  quickInputListFocusBackground: '#234d708c',
+  commandCenterBackground: '#0b2942',
+  commandCenterForeground: '#89a4bb',
+  commandCenterBorder: '#5f7e9766',
+  commandCenterActiveBackground: '#122d42',
+  commandCenterActiveForeground: '#d6deeb',
+  // Text in hovers, docs and settings
+  textLinkForeground: '#6CC0FF',
+  textLinkActiveForeground: '#7fdbca',
+  textBlockQuoteBackground: '#0b2942',
+  textBlockQuoteBorder: '#5f7e97',
+  textPreformatForeground: '#80CBC4',
+  // Keybinding labels, checkboxes, toolbars
+  keybindingLabelBackground: '#0b2942',
+  keybindingLabelForeground: '#d6deeb',
+  keybindingLabelBorder: '#5f7e9766',
+  keybindingLabelBottomBorder: '#5f7e97',
+  checkboxBackground: '#0b253a',
+  checkboxBorder: '#5f7e97',
+  checkboxForeground: '#ffffffcc',
+  toolbarHoverBackground: '#5f7e9733',
+  sashHoverBorder: '#7e57c2',
+  // Testing and debugging
+  testingIconPassed: '#22da6e',
+  testingIconFailed: '#EF5350',
+  testingIconSkipped: '#5f7e97',
+  debugIconBreakpointForeground: '#EF5350',
+  // Notebooks
+  notebookCellBorderColor: '#122d42',
+  notebookFocusedCellBorder: '#5f7e97',
+  notebookCellEditorBackground: '#01111d',
+  // Chat
+  chatRequestBackground: '#0b2942',
+  chatRequestBorder: '#122d42',
+  inlineChatBackground: '#021320',
+  inlineChatBorder: '#5f7e97',
 
   // Set only by the light variant; null keeps VS Code's default in dark.
   descriptionForeground: null,

@@ -18,6 +18,7 @@ import { StatusbarConfig } from './configs/status-bar.config';
 import { TabConfig } from './configs/tab.config';
 import { TerminalConfig } from './configs/terminal.config';
 import { TitleBarConfig } from './configs/title-bar.config';
+import { WorkbenchConfig } from './configs/workbench.config';
 
 // Token color configs
 import { GeneralTokenColorConfig } from './configs/token-colors/general/general-token-color.config';
@@ -88,6 +89,7 @@ function buildTheme({ theme, type, name, outFile, fontStyleOverride }: {
     new TabConfig(theme),
     new TerminalConfig(theme),
     new TitleBarConfig(theme),
+    new WorkbenchConfig(theme),
   ];
 
   // Token color configs

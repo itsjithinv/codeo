@@ -13,6 +13,8 @@ export class GitConfig extends AbstractBaseConfig {
         this.theme.gitDecorationIgnoredResourceForeground,
       'gitDecoration.conflictingResourceForeground':
         this.theme.gitDecorationConflictingResourceForeground,
+      'gitDecoration.addedResourceForeground':
+        this.theme.gitDecorationAddedResourceForeground,
     };
   }
 }

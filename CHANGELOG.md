@@ -2,6 +2,19 @@
 
 All notable changes to this project will be documented in this file.
 
+## [Unreleased]
+### Added
+- Codeo and Codeo Light color more of VS Code instead of falling back to its defaults:
+  - Bracket pair colors, matching brackets and unexpected brackets
+  - Indent guides, sticky scroll, inline suggestions (ghost text), info and hint squiggles, the lightbulb and Unicode highlights
+  - Minimap search and selection highlights and change markers, and whole changed lines in the diff editor
+  - Menus, the Command Palette, the command center, links, quotes and code in hovers, keybinding labels, checkboxes, toolbars and sashes
+  - Testing and breakpoint icons, notebook cells, and Chat and inline chat
+  - Files added in git (Explorer and Source Control)
+
+### Fixed
+- Codeo Light now sets the colors it was missing compared with Codeo, so they match the theme instead of VS Code's defaults: git file colors in the Explorer and Source Control, changed text in diffs, merge conflict headers, breadcrumbs, the scrollbar, sidebar section headers, panel titles, unfocused tabs, status bar hover, the title bar, and button hover
+
 ## [1.3.0] - 2026-12-21
 ### Added
 - `.env` masking: values in `.env`, `.env.*` and `*.env` files are shown as `••••••••` without changing the file

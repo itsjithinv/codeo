@@ -87,6 +87,53 @@ export class EditorConfig extends AbstractBaseConfig {
       'editorMarkerNavigation.background': this.theme.editorMarkerNavigationBackground,
       'editorMarkerNavigationError.background': this.theme.editorMarkerNavigationErrorBackground,
       'editorMarkerNavigationWarning.background': this.theme.editorMarkerNavigationWarningBackground,
+
+      // Bracket pair colorization and matching brackets
+      'editorBracketHighlight.foreground1':
+        this.theme.editorBracketHighlightForeground1,
+      'editorBracketHighlight.foreground2':
+        this.theme.editorBracketHighlightForeground2,
+      'editorBracketHighlight.foreground3':
+        this.theme.editorBracketHighlightForeground3,
+      'editorBracketHighlight.unexpectedBracket.foreground':
+        this.theme.editorBracketHighlightUnexpectedBracketForeground,
+      'editorBracketMatch.background': this.theme.editorBracketMatchBackground,
+      'editorBracketMatch.border': this.theme.editorBracketMatchBorder,
+
+      // Indent guides
+      'editorIndentGuide.background1': this.theme.editorIndentGuideBackground1,
+      'editorIndentGuide.activeBackground1':
+        this.theme.editorIndentGuideActiveBackground1,
+
+      // Sticky scroll
+      'editorStickyScroll.background': this.theme.editorStickyScrollBackground,
+      'editorStickyScrollHover.background':
+        this.theme.editorStickyScrollHoverBackground,
+      'editorStickyScroll.shadow': this.theme.editorStickyScrollShadow,
+
+      // Inline suggestions, hints and markers
+      'editorGhostText.foreground': this.theme.editorGhostTextForeground,
+      'editorInfo.foreground': this.theme.editorInfoForeground,
+      'editorHint.foreground': this.theme.editorHintForeground,
+      'editorLightBulb.foreground': this.theme.editorLightBulbForeground,
+      'editorLightBulbAutoFix.foreground':
+        this.theme.editorLightBulbAutoFixForeground,
+      'editorUnicodeHighlight.border': this.theme.editorUnicodeHighlightBorder,
+
+      // Minimap
+      'minimap.findMatchHighlight': this.theme.minimapFindMatchHighlight,
+      'minimap.selectionHighlight': this.theme.minimapSelectionHighlight,
+      'minimapGutter.addedBackground': this.theme.minimapGutterAddedBackground,
+      'minimapGutter.modifiedBackground':
+        this.theme.minimapGutterModifiedBackground,
+      'minimapGutter.deletedBackground':
+        this.theme.minimapGutterDeletedBackground,
+
+      // Whole changed lines in the diff editor
+      'diffEditor.insertedLineBackground':
+        this.theme.diffEditorInsertedLineBackground,
+      'diffEditor.removedLineBackground':
+        this.theme.diffEditorRemovedLineBackground,
     };
   }
 }
