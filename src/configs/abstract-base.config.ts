@@ -1,7 +1,8 @@
-import { DarkColors } from "../colors";
+import { Palette } from '../colors';
+
 export abstract class AbstractBaseConfig {
-  theme: typeof DarkColors;
-  constructor(theme: typeof DarkColors) {
+  theme: Palette;
+  constructor(theme: Palette) {
     this.theme = theme;
   }
 

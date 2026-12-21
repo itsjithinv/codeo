@@ -13,6 +13,12 @@ export class TabConfig extends AbstractBaseConfig {
       'tab.unfocusedActiveForeground': this.theme.tabUnfocusedActiveForeground,
       'tab.unfocusedInactiveForeground':
         this.theme.tabUnfocusedInactiveForeground,
+      'tab.activeModifiedBorder': this.theme.tabActiveModifiedBorder,
+      'tab.inactiveModifiedBorder': this.theme.tabInactiveModifiedBorder,
+      'tab.unfocusedActiveModifiedBorder':
+        this.theme.tabUnfocusedActiveModifiedBorder,
+      'tab.unfocusedInactiveModifiedBorder':
+        this.theme.tabUnfocusedInactiveModifiedBorder,
     };
   }
 }

@@ -11,7 +11,7 @@ export class TerminalConfig extends AbstractBaseConfig {
       'terminal.ansiMagenta': this.theme.terminalAnsiMagenta,
       'terminal.ansiRed': this.theme.terminalAnsiRed,
       'terminal.ansiYellow': this.theme.terminalAnsiYellow,
-      'terminal.ansiBrightWhite': this.theme.terminalAnsiWhite,
+      'terminal.ansiBrightWhite': this.theme.terminalAnsiBrightWhite,
       'terminal.ansiBrightBlack': this.theme.terminalAnsiBrightBlack,
       'terminal.ansiBrightBlue': this.theme.terminalAnsiBrightBlue,
       'terminal.ansiBrightCyan': this.theme.terminalAnsiBrightCyan,
@@ -19,6 +19,8 @@ export class TerminalConfig extends AbstractBaseConfig {
       'terminal.ansiBrightMagenta': this.theme.terminalAnsiBrightMagenta,
       'terminal.ansiBrightRed': this.theme.terminalAnsiBrightRed,
       'terminal.ansiBrightYellow': this.theme.terminalAnsiBrightYellow,
+      'terminal.background': this.theme.terminalBackground,
+      'terminal.foreground': this.theme.terminalForeground,
       'terminal.selectionBackground': this.theme.terminalSelectionBackground,
       'terminalCursor.background': this.theme.terminalCursorBackground,
     };

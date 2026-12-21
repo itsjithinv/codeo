@@ -9,6 +9,10 @@ export class NotificationsConfig extends AbstractBaseConfig {
       'notificationToast.border': this.theme.notificationToastBorder,
       'notifications.foreground': this.theme.notificationsForeground,
       'notificationLink.foreground': this.theme.notificationLinkForeground,
+      'notificationCenterHeader.foreground':
+        this.theme.notificationCenterHeaderForeground,
+      'notificationCenterHeader.background':
+        this.theme.notificationCenterHeaderBackground,
     };
   }
 }

@@ -9,6 +9,6 @@ export class SidebarConfig extends AbstractBaseConfig {
         'sideBarTitle.foreground': this.theme.sideBarTitleForeground,
         'sideBarSectionHeader.background': this.theme.sideBarSectionHeaderBackground,
         'sideBarSectionHeader.foreground': this.theme.sideBarSectionHeaderForeground,
-    }
+    };
   }
 }

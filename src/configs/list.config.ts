@@ -9,6 +9,8 @@ export class ListConfig extends AbstractBaseConfig {
         this.theme.listActiveSelectionForeground,
       'list.invalidItemForeground': this.theme.listInvalidItemForeground,
       'list.dropBackground': this.theme.listDropBackground,
+      'list.errorForeground': this.theme.listErrorForeground,
+      'list.warningForeground': this.theme.listWarningForeground,
       'list.focusBackground': this.theme.listFocusBackground,
       'list.focusForeground': this.theme.listFocusForeground,
       'list.highlightForeground': this.theme.listHighlightForeground,

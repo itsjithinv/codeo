@@ -1,4 +1,5 @@
 import { DarkColors } from './colors/dark/dark-colors';
+import { Palette } from './colors/palette';
 import { LightColors } from './colors/light/light-colors';
 import { GeneralConfig } from './configs/general.config';
 import { ActivityBarConfig } from './configs/activity-bar.config';
@@ -44,8 +45,25 @@ import * as fs from 'fs';
 import * as path from 'path';
 import { CssTokenColorConfig } from './configs/token-colors/css/css-token-color.config';
 
+type Settings = Record<string, unknown>;
+type TokenRule = { name?: string; scope?: string | string[]; settings: Settings };
+
+/** Drops null (unset) values, and fails the build on anything still undefined. */
+function stripUnset(values: Settings, where: string): Settings {
+  const result: Settings = {};
+  for (const [key, value] of Object.entries(values)) {
+    if (value === undefined) {
+      throw new Error(`${where}: "${key}" is undefined`);
+    }
+    if (value !== null) {
+      result[key] = value;
+    }
+  }
+  return result;
+}
+
 function buildTheme({ theme, type, name, outFile, fontStyleOverride }: {
-  theme: any,
+  theme: Palette,
   type: 'dark' | 'light',
   name: string,
   outFile: string,
@@ -99,8 +117,18 @@ function buildTheme({ theme, type, name, outFile, fontStyleOverride }: {
   ];
 
   // Collect colors
-  const colors = Object.assign({}, ...colorConfigs.map(cfg => cfg.generateConfig()));
-  const tokenColors = tokenColorConfigs.flatMap(cfg => cfg.generateConfig());
+  const colors = stripUnset(
+    Object.assign({}, ...colorConfigs.map(cfg => cfg.generateConfig())),
+    `${outFile} colors`
+  );
+  const tokenColors = tokenColorConfigs
+    .flatMap(cfg => cfg.generateConfig() as TokenRule[])
+    .map(rule => ({
+      ...rule,
+      settings: stripUnset(rule.settings, `${outFile} token "${rule.name}"`),
+    }))
+    // A rule left with no settings has no effect.
+    .filter(rule => Object.keys(rule.settings).length > 0);
 
   // Assemble theme JSON
   const themeJson = {

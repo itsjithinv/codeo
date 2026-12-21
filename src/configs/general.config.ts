@@ -6,6 +6,7 @@ export class GeneralConfig extends AbstractBaseConfig {
       contrastBorder: this.theme.contrastBorder,
       focusBorder: this.theme.focusBorder,
       foreground: this.theme.foreground,
+      descriptionForeground: this.theme.descriptionForeground,
       'widget.shadow': this.theme.widgetShadow,
       'selection.background': this.theme.selectionBackground,
       errorForeground: this.theme.errorForeground,

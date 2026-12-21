@@ -27,18 +27,6 @@
     "textCodeBlock.background": "#4f4f4f",
     "debugToolBar.background": "#011627",
     "walkThrough.embeddedEditorBackground": "#011627",
-    "editor.findRangeHighlightBackground": null,
-    "editor.lineHighlightBorder": null,
-    "editorLink.activeForeground": null,
-    "editorWhitespace.foreground": null,
-    "editorError.border": null,
-    "editorWarning.border": null,
-    "merge.currentContentBackground": null,
-    "merge.incomingContentBackground": null,
-    "merge.border": null,
-    "statusBar.debuggingForeground": null,
-    "statusBar.noFolderForeground": null,
-    "titleBar.inactiveForeground": null,
     "welcomePage.background": "#011627",
     "button.background": "#7e57c2cc",
     "button.foreground": "#ffffffcc",
@@ -319,8 +307,7 @@
     {
       "name": "String Quoted",
       "scope": [
-        "string.quoted",
-        "variable.other.readwrite.js"
+        "string.quoted"
       ],
       "settings": {
         "foreground": "#ecc48d"
@@ -861,7 +848,7 @@
     },
     {
       "name": "Italics",
-      "scope": "",
+      "scope": "italic",
       "settings": {
         "foreground": "#EC7FFF",
         "fontStyle": ""
@@ -1117,8 +1104,7 @@
     {
       "name": "Attribute Name for CSS",
       "scope": [
-        "meta.attribute-selector.css entity.other.attribute-name.attribute",
-        "variable.other.readwrite.js"
+        "meta.attribute-selector.css entity.other.attribute-name.attribute"
       ],
       "settings": {
         "foreground": "#F78C6C"
@@ -1601,8 +1587,7 @@
     {
       "name": "Attribute Name for CSS",
       "scope": [
-        "meta.attribute-selector.css entity.other.attribute-name.attribute",
-        "variable.other.readwrite.js"
+        "meta.attribute-selector.css entity.other.attribute-name.attribute"
       ],
       "settings": {
         "foreground": "#F78C6C"

@@ -5,6 +5,8 @@ export class PeekViewConfig extends AbstractBaseConfig {
     return {
       'peekView.border': this.theme.peekViewBorder,
       'peekViewEditor.background': this.theme.peekViewEditorBackground,
+      'peekViewEditorGutter.background':
+        this.theme.peekViewEditorGutterBackground,
       'peekViewEditor.matchHighlightBackground':
         this.theme.peekViewEditorMatchHighlightBackground,
       'peekViewResult.background': this.theme.peekViewResultBackground,

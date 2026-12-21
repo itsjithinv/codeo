@@ -118,7 +118,6 @@ export class GeneralTokenColorConfig extends AbstractTokenColorsConfig {
         name: 'String Quoted',
         scope: [
           'string.quoted',
-          'variable.other.readwrite.js',
         ],
         settings: {
           foreground: this.theme.stringQuoted,
@@ -659,7 +658,7 @@ export class GeneralTokenColorConfig extends AbstractTokenColorsConfig {
       },
       {
         name: 'Italics',
-        scope: this.fontStyle,
+        scope: 'italic',
         settings: {
           foreground: this.theme.italics,
           fontStyle: this.fontStyle,
@@ -736,7 +735,7 @@ export class GeneralTokenColorConfig extends AbstractTokenColorsConfig {
           'string.quoted',
         ],
         settings: {
-          fontStyle: "",
+          fontStyle: '',
         },
       },
     ];

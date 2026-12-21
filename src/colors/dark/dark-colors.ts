@@ -1,3 +1,5 @@
+import type { Color } from '../palette';
+
 export const DarkColors = {
   foreground: '#d6deeb',
   background: '#011627',
@@ -46,7 +48,6 @@ export const DarkColors = {
   listInactiveSelectionBackground: '#0e293f',
   listInactiveSelectionForeground: '#5f7e97',
   activityBarBackground: '#011627',
-  activityBarDropBackground: '#5f7e97',
   activityBarForeground: '#5f7e97',
   activityBarBorder: '#011627',
   activityBarBadgeBackground: '#44596b',
@@ -86,8 +87,7 @@ export const DarkColors = {
   editorHoverHighlightBackground: '#7e57c25a',
   editorLineHighlightBackground: '#0003',
   editorRangeHighlightBackground: '#7e57c25a',
-  editorIndentGuideBackground: '#5e81ce52',
-  editorIndentGuideActiveBackground: '#7E97AC',
+  editorIndentGuideBackground: null,
   editorRulerForeground: '#5e81ce52',
   editorCodeLensForeground: '#5e82ceb4',
   editorOverviewRulerCurrentContentForeground: '#7e57c2',
@@ -184,8 +184,6 @@ export const DarkColors = {
   terminalCursorBackground: '#234d70',
   textCodeBlockBackground: '#4f4f4f',
   debugToolBarBackground: '#011627',
-  welcomePageButtonBackground: '#011627',
-  welcomePageButtonHoverBackground: '#011627',
   walkThroughEmbeddedEditorBackground: '#011627',
   welcomePageBackground: '#011627',
   gitDecorationModifiedResourceForeground: '#a2bffc',
@@ -193,9 +191,6 @@ export const DarkColors = {
   gitDecorationUntrackedResourceForeground: '#c5e478ff',
   gitDecorationIgnoredResourceForeground: '#395a75',
   gitDecorationConflictingResourceForeground: '#ffeb95cc',
-  sourceElm: '#5f7e97',
-  stringQuotedSingleJs: '#ffffff',
-  metaObjectLiteralJs: '#6CC0FF',
   editorFindRangeHighlightBackground: null,
   editorLineHighlightBorder: null,
   editorLinkActiveForeground: null,
@@ -210,15 +205,12 @@ export const DarkColors = {
   titleBarInactiveForeground: null,
   // Markup colors
   markupChanged: '#a2bffc',
-  markupDeleted: '#EF535090',
-  markupInserted: '#c5e478ff',
 
   // Comments
   comment: '#0d8633',
   doubleSlashedComment: '#0d8633',
 
   // global settings
-  globalSettingsBackground: '#011627',
   globalSettingsForeground: '#d6deeb',
 
   // Variables and Values
@@ -251,7 +243,6 @@ export const DarkColors = {
   libraryClassType: '#c5e478',
   supportVariableDom: '#c5e478',
   invalidForeground: '#ffffff',
-  invalidBackground: '#d3423e',
   // operators
   keywordOperator: '#7fdbca',
   keywordOperatorRelational: '#EC7FFF',
@@ -288,7 +279,6 @@ export const DarkColors = {
   keywordOperatorLogical: '#EC7FFF',
   variableInstance: '#baebe2',
   variablePropertyOtherObjectProperty: '#faf39f',
-  variablePropertyOtherObject: '#ffffff',
   entityNameFunction: '#6CC0FF',
   keywordOperatorComparison: '#EC7FFF',
   keywordControlConditional: '#EC7FFF',
@@ -324,9 +314,7 @@ export const DarkColors = {
   csharpReadwriteVariables: '#d6deeb',
   csharpClassesAndStorageTypes: '#ffcb8b',
   csharpNamespace: '#B2CCD6',
-  csharpUnquotedString: '#d6deeb',
   csharpRegion: '#ffcb8b',
-  csharpOtherVariable: '#B2CCD6',
   csharpEnum: '#c5e478',
   csharpUnquotedStringZone: '#d6deeb',
   csharpOtherVariables: '#B2CCD6',
@@ -407,7 +395,6 @@ export const DarkColors = {
 
   // JavaScript Other Variable
   jsOtherVariable: '#7fdbca',
-  jsOtherVariableItalic: '#7fdbca',
   jsEntityNamesInCodeDocumentations: '#938e85',
   jsOtherVariablesInCodeDocumentations: '#78ccf0',
   jsSupportClassComponent: '#f78c6c',
@@ -424,7 +411,6 @@ export const DarkColors = {
   // Less
   lessTagNames: '#7fdbca',
   lessKeywordOtherUnit: '#FFEB95',
-  attributeNameForLess: '#F78C6C',
   markdownHeadings: '#82b1ff',
   markdownItalics: '#EC7FFF',
   lessAttributeName: '#F78C6C',
@@ -478,4 +464,20 @@ export const DarkColors = {
   markupDeletedDiff: '#EF535090',
   markupInsertedDiff: '#c5e478ff',
   attributeNameForCss: '#F78C6C',
-}
+
+  // Set only by the light variant; null keeps VS Code's default in dark.
+  descriptionForeground: null,
+  notificationCenterHeaderForeground: null,
+  notificationCenterHeaderBackground: null,
+  listErrorForeground: null,
+  listWarningForeground: null,
+  tabActiveModifiedBorder: null,
+  tabInactiveModifiedBorder: null,
+  tabUnfocusedActiveModifiedBorder: null,
+  tabUnfocusedInactiveModifiedBorder: null,
+  editorOverviewRulerErrorForeground: null,
+  editorOverviewRulerWarningForeground: null,
+  peekViewEditorGutterBackground: null,
+  terminalBackground: null,
+  terminalForeground: null,
+} satisfies Record<string, Color>;

@@ -1,9 +1,9 @@
-import { DarkColors } from "../../colors";
+import { Palette } from '../../colors';
 
 export abstract class AbstractTokenColorsConfig {
-  theme: typeof DarkColors;
+  theme: Palette;
   fontStyle: string;
-  constructor(theme: typeof DarkColors, fontStyle: string) {
+  constructor(theme: Palette, fontStyle: string) {
     this.theme = theme;
     this.fontStyle = fontStyle;
   }

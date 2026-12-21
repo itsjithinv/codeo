@@ -34,6 +34,11 @@ export class EditorConfig extends AbstractBaseConfig {
       'editorWhitespace.foreground': this.theme.editorWhitespaceForeground,
       'editorRuler.foreground': this.theme.editorRulerForeground,
       'editorCodeLens.foreground': this.theme.editorCodeLensForeground,
+      'editorIndentGuide.background': this.theme.editorIndentGuideBackground,
+      'editorOverviewRuler.errorForeground':
+        this.theme.editorOverviewRulerErrorForeground,
+      'editorOverviewRuler.warningForeground':
+        this.theme.editorOverviewRulerWarningForeground,
       'editorOverviewRuler.currentContentForeground':
         this.theme.editorOverviewRulerCurrentContentForeground,
       'editorOverviewRuler.incomingContentForeground':

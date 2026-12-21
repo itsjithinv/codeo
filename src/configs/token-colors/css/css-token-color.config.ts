@@ -14,7 +14,6 @@ export class CssTokenColorConfig extends AbstractTokenColorsConfig {
         name: 'Attribute Name for CSS',
         scope: [
           'meta.attribute-selector.css entity.other.attribute-name.attribute',
-          'variable.other.readwrite.js',
         ],
         settings: {
           foreground: this.theme.attributeNameForCss,
