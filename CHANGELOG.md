@@ -2,7 +2,7 @@
 
 All notable changes to this project will be documented in this file.
 
-## [Unreleased]
+## [1.4.0] - 2026-12-21
 ### Added
 - Secrets in config files are masked: values of keys such as `password`, `api_key`, `client_secret` and `authToken` in YAML, JSON, TOML, INI, `.properties`, `.tfvars`, `.npmrc` and similar files, including docker-compose `- KEY=value` lists and YAML block values
 - Comments that start with `@secret` mask hard-coded secrets in code, in any language: on its own line or in a doc comment the marker masks the next line, after code it masks that line
