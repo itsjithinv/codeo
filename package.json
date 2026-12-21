@@ -15,25 +15,49 @@
     "Light Theme",
     "Codeo",
     "Codeo Light",
-    "Accessible Theme"
+    "Accessible Theme",
+    "dotenv",
+    "env",
+    "secrets",
+    "presentation",
+    "TODO"
   ],
   "scripts": {
-    "build": "ts-node src/build-theme.ts && ts-node src/build-grammars.ts",
+    "build": "ts-node src/build-theme.ts && ts-node src/build-grammars.ts && npm run bundle",
+    "bundle": "esbuild src/extension/extension.ts --bundle --external:vscode --format=cjs --platform=node --target=es2020 --minify --outfile=dist/extension.js && esbuild src/extension/extension.ts --bundle --external:vscode --format=cjs --platform=browser --target=es2020 --minify --outfile=dist/web/extension.js",
     "vscode:prepublish": "npm run build",
     "package": "vsce package",
-    "release": "vsce publish"
+    "release": "vsce publish",
+    "web": "npm run build && vscode-test-web --extensionDevelopmentPath=. ."
   },
   "galleryBanner": {
     "color": "#1E2A39",
     "theme": "dark"
   },
   "engines": {
-    "vscode": "^1.17.0"
+    "vscode": "^1.80.0"
   },
   "categories": [
-    "Themes"
+    "Themes",
+    "Other"
   ],
   "icon": "codeo-dark.png",
+  "main": "./dist/extension.js",
+  "browser": "./dist/web/extension.js",
+  "activationEvents": [
+    "onLanguage:dotenv",
+    "onStartupFinished"
+  ],
+  "extensionKind": [
+    "ui",
+    "workspace"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
   "contributes": {
     "themes": [
       {
@@ -57,6 +81,340 @@
         "path": "./themes/codeo-light-color-theme-noitalic.json"
       }
     ],
+    "commands": [
+      {
+        "command": "codeo.envMask.showAll",
+        "title": "Show All .env Values",
+        "category": "Codeo",
+        "icon": "$(eye)",
+        "enablement": "!codeo.presentationMode"
+      },
+      {
+        "command": "codeo.envMask.hideAll",
+        "title": "Hide All .env Values",
+        "category": "Codeo",
+        "icon": "$(eye-closed)"
+      },
+      {
+        "command": "codeo.presentationMode.on",
+        "title": "Start Presentation Mode",
+        "category": "Codeo",
+        "icon": "$(unlock)"
+      },
+      {
+        "command": "codeo.presentationMode.off",
+        "title": "Stop Presentation Mode",
+        "category": "Codeo",
+        "icon": "$(lock)"
+      },
+      {
+        "command": "codeo.presentationMode.toggle",
+        "title": "Toggle Presentation Mode",
+        "category": "Codeo"
+      },
+      {
+        "command": "codeo.openSettings",
+        "title": "Open Settings",
+        "category": "Codeo",
+        "icon": "$(settings-gear)"
+      },
+      {
+        "command": "codeo.envMask.toggleValue",
+        "title": "Toggle .env Value",
+        "category": "Codeo"
+      },
+      {
+        "command": "codeo.envMask.setValue",
+        "title": "Show or Hide a Value",
+        "category": "Codeo"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "codeo.envMask.showAll",
+          "when": "codeo.envMask.isEnvFile && !codeo.envMask.allRevealed && !codeo.presentationMode",
+          "group": "navigation@1"
+        },
+        {
+          "command": "codeo.envMask.hideAll",
+          "when": "codeo.envMask.isEnvFile && codeo.envMask.allRevealed && !codeo.presentationMode",
+          "group": "navigation@1"
+        },
+        {
+          "command": "codeo.presentationMode.off",
+          "when": "codeo.envMask.isEnvFile && codeo.presentationMode",
+          "group": "navigation@1"
+        },
+        {
+          "command": "codeo.presentationMode.on",
+          "when": "codeo.envMask.isEnvFile && !codeo.presentationMode",
+          "group": "codeo@1"
+        },
+        {
+          "command": "codeo.openSettings",
+          "when": "codeo.envMask.isEnvFile",
+          "group": "codeo@2"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "codeo.envMask.showAll",
+          "when": "codeo.envMask.isEnvFile && !codeo.presentationMode"
+        },
+        {
+          "command": "codeo.envMask.hideAll",
+          "when": "codeo.envMask.isEnvFile"
+        },
+        {
+          "command": "codeo.presentationMode.on",
+          "when": "!codeo.presentationMode"
+        },
+        {
+          "command": "codeo.presentationMode.off",
+          "when": "codeo.presentationMode"
+        },
+        {
+          "command": "codeo.envMask.toggleValue",
+          "when": "false"
+        },
+        {
+          "command": "codeo.envMask.setValue",
+          "when": "false"
+        }
+      ]
+    },
+    "configuration": [
+      {
+        "title": ".env Masking",
+        "order": 1,
+        "properties": {
+          "codeo.envMask.enabled": {
+            "type": "boolean",
+            "default": true,
+            "order": 1,
+            "markdownDescription": "Hide the values in `.env` files behind a mask. Only what is drawn on screen changes; the file itself is never modified."
+          },
+          "codeo.presentationMode": {
+            "type": "boolean",
+            "default": false,
+            "order": 2,
+            "markdownDescription": "Presentation mode: keep every `.env` value hidden. The eye buttons and **Show All** are turned off, and values revealed earlier are hidden again. Also available as **Codeo: Start Presentation Mode** and from the status bar."
+          },
+          "codeo.envMask.showToggleButtons": {
+            "type": "boolean",
+            "default": true,
+            "order": 3,
+            "markdownDescription": "Show clickable **Show** | **Hide** links above each value, and **Show all** | **Hide all** | **Start presentation mode** above the first line. These are CodeLens links, so they also need `#editor.codeLens#`. Hovering a value always offers a show/hide link."
+          },
+          "codeo.envMask.maskText": {
+            "type": "string",
+            "default": "••••••••",
+            "minLength": 1,
+            "order": 4,
+            "markdownDescription": "Text shown in place of each value. Every value shows the same text, so its length is not revealed."
+          },
+          "codeo.envMask.filePatterns": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "default": [
+              ".env",
+              ".env.*",
+              "*.env"
+            ],
+            "order": 5,
+            "markdownDescription": "File names whose values are masked. Matched against the file name only, with `*` and `?` wildcards; case is ignored."
+          }
+        }
+      },
+      {
+        "title": "Theme",
+        "order": 2,
+        "properties": {
+          "codeo.italics": {
+            "type": "boolean",
+            "default": true,
+            "order": 1,
+            "markdownDescription": "Italic keywords and comments in **Codeo** and **Codeo Light**. Turn off to drop italics, the same as the No Italics variants."
+          },
+          "codeo.commentTags.bold": {
+            "type": "boolean",
+            "default": true,
+            "order": 2,
+            "markdownDescription": "Show comment tags such as `TODO` and `FIXME` in bold."
+          },
+          "codeo.booleans.bold": {
+            "type": "boolean",
+            "default": true,
+            "order": 3,
+            "markdownDescription": "Show `true` and `false` in bold."
+          }
+        }
+      },
+      {
+        "title": "Dark Theme Colors",
+        "order": 3,
+        "properties": {
+          "codeo.darkColors.fixmeTag": {
+            "type": "string",
+            "default": "#ff5874",
+            "format": "color-hex",
+            "order": 1,
+            "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+            "patternErrorMessage": "Use a hex color such as #ff5874.",
+            "markdownDescription": "Color of `FIXME`, `BUG` and `XXX` in comments in Codeo and Codeo (No Italics). Reset the setting to go back to the theme color."
+          },
+          "codeo.darkColors.todoTag": {
+            "type": "string",
+            "default": "#FFEB95",
+            "format": "color-hex",
+            "order": 2,
+            "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+            "patternErrorMessage": "Use a hex color such as #ff5874.",
+            "markdownDescription": "Color of `TODO` and `HACK` in comments in Codeo and Codeo (No Italics). Reset the setting to go back to the theme color."
+          },
+          "codeo.darkColors.noteTag": {
+            "type": "string",
+            "default": "#82b1ff",
+            "format": "color-hex",
+            "order": 3,
+            "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+            "patternErrorMessage": "Use a hex color such as #ff5874.",
+            "markdownDescription": "Color of `NOTE` in comments in Codeo and Codeo (No Italics). Reset the setting to go back to the theme color."
+          },
+          "codeo.darkColors.true": {
+            "type": "string",
+            "default": "#3FBF7F",
+            "format": "color-hex",
+            "order": 4,
+            "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+            "patternErrorMessage": "Use a hex color such as #ff5874.",
+            "markdownDescription": "Color of `true` in Codeo and Codeo (No Italics). Reset the setting to go back to the theme color."
+          },
+          "codeo.darkColors.false": {
+            "type": "string",
+            "default": "#ff5874",
+            "format": "color-hex",
+            "order": 5,
+            "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+            "patternErrorMessage": "Use a hex color such as #ff5874.",
+            "markdownDescription": "Color of `false` in Codeo and Codeo (No Italics). Reset the setting to go back to the theme color."
+          },
+          "codeo.darkColors.cursor": {
+            "type": "string",
+            "default": "#80a4c2",
+            "format": "color-hex",
+            "order": 6,
+            "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+            "patternErrorMessage": "Use a hex color such as #ff5874.",
+            "markdownDescription": "Cursor color in Codeo and Codeo (No Italics). Reset the setting to go back to the theme color."
+          },
+          "codeo.darkColors.selection": {
+            "type": "string",
+            "default": "#1d3b53",
+            "format": "color-hex",
+            "order": 7,
+            "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+            "patternErrorMessage": "Use a hex color such as #ff5874.",
+            "markdownDescription": "Selection background in Codeo and Codeo (No Italics). Reset the setting to go back to the theme color."
+          },
+          "codeo.darkColors.lineHighlight": {
+            "type": "string",
+            "default": "#0003",
+            "format": "color-hex",
+            "order": 8,
+            "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+            "patternErrorMessage": "Use a hex color such as #ff5874.",
+            "markdownDescription": "Current line highlight in Codeo and Codeo (No Italics). Reset the setting to go back to the theme color."
+          }
+        }
+      },
+      {
+        "title": "Light Theme Colors",
+        "order": 4,
+        "properties": {
+          "codeo.lightColors.fixmeTag": {
+            "type": "string",
+            "default": "#d3423e",
+            "format": "color-hex",
+            "order": 1,
+            "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+            "patternErrorMessage": "Use a hex color such as #ff5874.",
+            "markdownDescription": "Color of `FIXME`, `BUG` and `XXX` in comments in Codeo Light and Codeo Light (No Italics). Reset the setting to go back to the theme color."
+          },
+          "codeo.lightColors.todoTag": {
+            "type": "string",
+            "default": "#a06200",
+            "format": "color-hex",
+            "order": 2,
+            "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+            "patternErrorMessage": "Use a hex color such as #ff5874.",
+            "markdownDescription": "Color of `TODO` and `HACK` in comments in Codeo Light and Codeo Light (No Italics). Reset the setting to go back to the theme color."
+          },
+          "codeo.lightColors.noteTag": {
+            "type": "string",
+            "default": "#4876d6",
+            "format": "color-hex",
+            "order": 3,
+            "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+            "patternErrorMessage": "Use a hex color such as #ff5874.",
+            "markdownDescription": "Color of `NOTE` in comments in Codeo Light and Codeo Light (No Italics). Reset the setting to go back to the theme color."
+          },
+          "codeo.lightColors.true": {
+            "type": "string",
+            "default": "#0c7d43",
+            "format": "color-hex",
+            "order": 4,
+            "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+            "patternErrorMessage": "Use a hex color such as #ff5874.",
+            "markdownDescription": "Color of `true` in Codeo Light and Codeo Light (No Italics). Reset the setting to go back to the theme color."
+          },
+          "codeo.lightColors.false": {
+            "type": "string",
+            "default": "#bc5454",
+            "format": "color-hex",
+            "order": 5,
+            "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+            "patternErrorMessage": "Use a hex color such as #ff5874.",
+            "markdownDescription": "Color of `false` in Codeo Light and Codeo Light (No Italics). Reset the setting to go back to the theme color."
+          },
+          "codeo.lightColors.cursor": {
+            "type": "string",
+            "default": "#90A7B2",
+            "format": "color-hex",
+            "order": 6,
+            "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+            "patternErrorMessage": "Use a hex color such as #ff5874.",
+            "markdownDescription": "Cursor color in Codeo Light and Codeo Light (No Italics). Reset the setting to go back to the theme color."
+          },
+          "codeo.lightColors.selection": {
+            "type": "string",
+            "default": "#E0E0E0",
+            "format": "color-hex",
+            "order": 7,
+            "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+            "patternErrorMessage": "Use a hex color such as #ff5874.",
+            "markdownDescription": "Selection background in Codeo Light and Codeo Light (No Italics). Reset the setting to go back to the theme color."
+          },
+          "codeo.lightColors.lineHighlight": {
+            "type": "string",
+            "default": "#F0F0F0",
+            "format": "color-hex",
+            "order": 8,
+            "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+            "patternErrorMessage": "Use a hex color such as #ff5874.",
+            "markdownDescription": "Current line highlight in Codeo Light and Codeo Light (No Italics). Reset the setting to go back to the theme color."
+          }
+        }
+      }
+    ],
+    "configurationDefaults": {
+      "[dotenv]": {
+        "editor.minimap.enabled": false
+      }
+    },
     "grammars": [
       {
         "scopeName": "codeo.comment-tags.injection",
@@ -245,9 +603,12 @@
   },
   "devDependencies": {
     "@types/node": "^22.16.5",
+    "@types/vscode": "~1.80.0",
     "@typescript-eslint/eslint-plugin": "^8.18.2",
     "@typescript-eslint/parser": "^8.18.2",
+    "@vscode/test-web": "^0.0.81",
     "@vscode/vsce": "^4.1.1",
+    "esbuild": "^0.25.12",
     "eslint": "^9.17.0",
     "eslint-config-prettier": "^9.1.0",
     "eslint-plugin-prettier": "^5.2.1",

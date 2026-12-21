@@ -80,3 +80,5 @@ dist
 *.vsix
 
 scripts/theme-comparison-results.json
+# Local VS Code test downloads
+.vscode-test-web/

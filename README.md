@@ -33,7 +33,33 @@ Let **Codeo** light up your editor with a theme that’s as functional as it is 
 
 ## Disable Italics
 
-If you wish to disable italics, there is now a no-italic theme available. You will have access to both, select **Codeo No Italics** as your color theme.
+Turn off **Codeo: Italics** in Settings, or pick **Codeo (No Italics)** or **Codeo Light (No Italics)** as your color theme.
+
+# Features
+
+## Comment tags
+
+`FIXME`, `BUG` and `XXX` are red, `TODO` and `HACK` amber, and `NOTE` blue, all in bold. Only the tag word is colored, and only inside comments, in about 70 languages. This uses VS Code's own syntax highlighting, so no extra code runs while you type.
+
+## Hide .env values while presenting
+
+Values in `.env` files (`.env`, `.env.*`, `*.env`) are shown as `••••••••`. The file itself is never changed.
+
+- **Reveal one value:** click **Show** or **Hide** above it, or hover the value and click the link.
+- **Reveal or hide all:** **Show all** or **Hide all** above the first line, or the eye button in the editor title bar.
+- **Presentation mode:** click **Start presentation mode** above the first line, or run **Codeo: Start Presentation Mode**. Every value stays hidden and the reveal buttons are turned off until you stop it from the link above the first line, the lock in the title bar, or **Presenting** in the status bar.
+
+Masking changes only what the editor draws. Values can still appear in Search results, the terminal, or when copied, so avoid those while sharing your screen.
+
+## Settings
+
+Run **Codeo: Open Settings** to customise Codeo:
+
+- `.env` masking: on or off, mask text, file patterns, eye buttons, presentation mode
+- Italics on or off, bold comment tags, bold `true`/`false`
+- Dark and light colors for comment tags, `true`/`false`, cursor, selection and current-line highlight
+
+Color settings are applied as overrides scoped to the Codeo themes in your user settings (`editor.tokenColorCustomizations` and `workbench.colorCustomizations`). Codeo only changes the entries it adds, and resetting a setting removes its override.
 
 ## Separate the Editor from the Sidebar
 
@@ -84,7 +110,13 @@ npm install
 npm run build
 ```
 
-This will generate the latest theme JSON files in the `themes/` directory based on the TypeScript configs in `src/`.
+This generates the theme JSON files in `themes/`, the grammar injections in `syntaxes/`, and the bundled extension code in `dist/`.
+
+To try the extension in VS Code for the Web with your changes loaded:
+
+```bash
+npm run web
+```
 
 # Publishing
 
@@ -104,7 +136,7 @@ To publish the theme to the Visual Studio Code Marketplace:
    ```
    Or use the npm script:
    ```bash
-   npm run publish
+   npm run release
    ```
 
 Make sure you are logged in with your publisher account before publishing.

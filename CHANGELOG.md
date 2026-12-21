@@ -2,6 +2,19 @@
 
 All notable changes to this project will be documented in this file.
 
+## [Unreleased]
+### Added
+- `.env` values are masked on screen, with Show | Hide links above each value, Show all | Hide all links, a hover link and a title bar button, and a presentation mode that keeps every value hidden
+- Codeo settings: italics, bold comment tags and booleans, and dark and light colors for comment tags, booleans, cursor, selection and line highlight
+- `TODO`, `FIXME`, `BUG`, `XXX`, `HACK` and `NOTE` are highlighted inside comments
+- Kotlin `true` and `false` get their own colors
+- Types are colored in languages without type-specific rules, such as Kotlin, Go and Rust
+
+### Changed
+- Codeo Light shows `true` in green instead of the same red as `false`
+- Requires VS Code 1.80 or later
+- The extension now includes a small amount of code, bundled for desktop and the web; it runs only VS Code API calls
+
 ## [1.2.1] - 2026-12-21
 ### Fixed
 - Codeo Light now loads the light theme instead of the dark one
