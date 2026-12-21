@@ -2,18 +2,26 @@
 
 All notable changes to this project will be documented in this file.
 
-## [Unreleased]
+## [1.3.0] - 2026-12-21
 ### Added
-- `.env` values are masked on screen, with a Show/Hide toggle above each value, a Show all/Hide all toggle, a hover link and a title bar button, and a presentation mode that keeps every value hidden
-- Codeo settings: italics, bold comment tags and booleans, and dark and light colors for comment tags, booleans, cursor, selection and line highlight
-- `TODO`, `FIXME`, `BUG`, `XXX`, `HACK` and `NOTE` are highlighted inside comments
-- Kotlin `true` and `false` get their own colors
-- Types are colored in languages without type-specific rules, such as Kotlin, Go and Rust
+- `.env` masking: values in `.env`, `.env.*` and `*.env` files are shown as `••••••••` without changing the file
+  - A **Show**/**Hide** toggle above each value and a **Show all**/**Hide all** toggle above the first line
+  - A show/hide link when hovering a value, and an eye button in the editor title bar
+  - The minimap is turned off for `.env` files, since it draws the real characters
+- Presentation mode: keeps every `.env` value hidden and turns off the reveal links until you stop it; shown as **Presenting** in the status bar
+- Codeo settings (**Codeo: Open Settings**):
+  - Italics on or off, without switching to a No Italics theme
+  - Bold comment tags and bold `true`/`false`
+  - Dark and light colors for comment tags, `true`, `false`, cursor, selection and current-line highlight
+  - `.env` masking options: on or off, mask text, file patterns and reveal links
+- Comment tags: `FIXME`, `BUG` and `XXX` in red, `TODO` and `HACK` in amber, and `NOTE` in blue, inside comments in about 70 languages
+- Kotlin `true` and `false` get their own colors, like other languages
+- Type names are colored in languages without type-specific rules, such as Kotlin
 
 ### Changed
 - Codeo Light shows `true` in green instead of the same red as `false`
 - Requires VS Code 1.80 or later
-- The extension now includes a small amount of code, bundled for desktop and the web; it runs only VS Code API calls
+- The extension now includes a small bundled script (about 12 KB) for desktop and VS Code for the Web; it starts when VS Code has finished loading or a `.env` file is opened
 
 ## [1.2.1] - 2026-12-21
 ### Fixed
