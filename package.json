@@ -122,11 +122,6 @@
         "command": "codeo.envMask.toggleValue",
         "title": "Toggle .env Value",
         "category": "Codeo"
-      },
-      {
-        "command": "codeo.envMask.setValue",
-        "title": "Show or Hide a Value",
-        "category": "Codeo"
       }
     ],
     "menus": {
@@ -177,10 +172,6 @@
         {
           "command": "codeo.envMask.toggleValue",
           "when": "false"
-        },
-        {
-          "command": "codeo.envMask.setValue",
-          "when": "false"
         }
       ]
     },
@@ -205,7 +196,7 @@
             "type": "boolean",
             "default": true,
             "order": 3,
-            "markdownDescription": "Show clickable **Show** | **Hide** links above each value, and **Show all** | **Hide all** | **Start presentation mode** above the first line. These are CodeLens links, so they also need `#editor.codeLens#`. Hovering a value always offers a show/hide link."
+            "markdownDescription": "Show a clickable **Show**/**Hide** toggle above each value, and **Show all**/**Hide all** and **Start presentation mode** above the first line. These are CodeLens links, so they also need `#editor.codeLens#`. Hovering a value always offers a show/hide link."
           },
           "codeo.envMask.maskText": {
             "type": "string",

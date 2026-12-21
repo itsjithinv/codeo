@@ -45,8 +45,8 @@ Turn off **Codeo: Italics** in Settings, or pick **Codeo (No Italics)** or **Cod
 
 Values in `.env` files (`.env`, `.env.*`, `*.env`) are shown as `••••••••`. The file itself is never changed.
 
-- **Reveal one value:** click **Show** or **Hide** above it, or hover the value and click the link.
-- **Reveal or hide all:** **Show all** or **Hide all** above the first line, or the eye button in the editor title bar.
+- **Reveal one value:** click **Show** above it; it changes to **Hide**. You can also hover the value and click the link.
+- **Reveal or hide all:** **Show all** above the first line (it changes to **Hide all**), or the eye button in the editor title bar.
 - **Presentation mode:** click **Start presentation mode** above the first line, or run **Codeo: Start Presentation Mode**. Every value stays hidden and the reveal buttons are turned off until you stop it from the link above the first line, the lock in the title bar, or **Presenting** in the status bar.
 
 Masking changes only what the editor draws. Values can still appear in Search results, the terminal, or when copied, so avoid those while sharing your screen.

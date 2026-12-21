@@ -48,9 +48,6 @@ export class EnvMask implements vscode.CodeLensProvider, vscode.HoverProvider, v
       vscode.languages.registerCodeLensProvider({ pattern: '**/*' }, this),
       vscode.languages.registerHoverProvider({ pattern: '**/*' }, this),
       vscode.commands.registerCommand('codeo.envMask.toggleValue', (uri: string, key: string) => this.toggleValue(uri, key)),
-      vscode.commands.registerCommand('codeo.envMask.setValue', (uri: string, key: string, reveal: boolean) =>
-        this.setValue(uri, key, reveal),
-      ),
       vscode.commands.registerCommand('codeo.envMask.showAll', (uri?: string) => this.setAll(true, uri)),
       vscode.commands.registerCommand('codeo.envMask.hideAll', (uri?: string) => this.setAll(false, uri)),
       vscode.commands.registerCommand('codeo.presentationMode.on', () => this.setPresentationMode(true)),
@@ -173,14 +170,16 @@ export class EnvMask implements vscode.CodeLensProvider, vscode.HoverProvider, v
       ];
     }
 
-    // The links never depend on what is revealed, so a click only changes the mask and the links are
-    // never re-requested: VS Code redraws CodeLens after a fixed delay (at least half a second).
     const values = this.values(document);
+    const revealed = this.revealedKeys(document);
+    const keys = new Set(values.map(segment => segment.key));
+    const allRevealed = keys.size > 0 && [...keys].every(key => revealed.has(key));
     const lenses: vscode.CodeLens[] = [];
-    if (values.length > 0) {
+    if (keys.size > 0) {
       lenses.push(
-        new vscode.CodeLens(top, { title: 'Show all', tooltip: 'Show every value in this file', command: 'codeo.envMask.showAll', arguments: [uri] }),
-        new vscode.CodeLens(top, { title: 'Hide all', tooltip: 'Hide every value in this file', command: 'codeo.envMask.hideAll', arguments: [uri] }),
+        new vscode.CodeLens(top, allRevealed
+          ? { title: 'Hide all', tooltip: 'Hide every value in this file', command: 'codeo.envMask.hideAll', arguments: [uri] }
+          : { title: 'Show all', tooltip: 'Show every value in this file', command: 'codeo.envMask.showAll', arguments: [uri] }),
       );
     }
     lenses.push(
@@ -191,26 +190,20 @@ export class EnvMask implements vscode.CodeLensProvider, vscode.HoverProvider, v
       }),
     );
 
-    // Show | Hide above the line where each value starts.
+    // One Show/Hide toggle above the line where each value starts.
     const seen = new Set<number>();
     for (const segment of values) {
       if (seen.has(segment.valueLine)) {
         continue;
       }
       seen.add(segment.valueLine);
-      const range = new vscode.Range(segment.valueLine, 0, segment.valueLine, 0);
+      const isRevealed = revealed.has(segment.key);
       lenses.push(
-        new vscode.CodeLens(range, {
-          title: 'Show',
-          tooltip: `Show ${segment.key}`,
-          command: 'codeo.envMask.setValue',
-          arguments: [uri, segment.key, true],
-        }),
-        new vscode.CodeLens(range, {
-          title: 'Hide',
-          tooltip: `Hide ${segment.key}`,
-          command: 'codeo.envMask.setValue',
-          arguments: [uri, segment.key, false],
+        new vscode.CodeLens(new vscode.Range(segment.valueLine, 0, segment.valueLine, 0), {
+          title: isRevealed ? 'Hide' : 'Show',
+          tooltip: `${isRevealed ? 'Hide' : 'Show'} ${segment.key}`,
+          command: 'codeo.envMask.toggleValue',
+          arguments: [uri, segment.key],
         }),
       );
     }
@@ -237,24 +230,19 @@ export class EnvMask implements vscode.CodeLensProvider, vscode.HoverProvider, v
   }
 
   private toggleValue(uri: string, key: string): void {
-    this.setValue(uri, key, !this.revealed.get(uri)?.has(key));
-  }
-
-  private setValue(uri: string, key: string, reveal: boolean): void {
-    if (reveal && this.settings.presentationMode) {
+    if (this.settings.presentationMode) {
       return;
     }
     const keys = this.revealed.get(uri) ?? new Set<string>();
-    if (keys.has(key) === reveal) {
-      return;
-    }
-    if (reveal) {
-      keys.add(key);
-    } else {
+    if (keys.has(key)) {
       keys.delete(key);
+    } else {
+      keys.add(key);
     }
     this.revealed.set(uri, keys);
     this.refresh();
+    // The mask changes at once; VS Code redraws the link labels after its own short delay.
+    this.lensesChanged.fire();
   }
 
   private setAll(reveal: boolean, uri?: string): void {
@@ -275,6 +263,7 @@ export class EnvMask implements vscode.CodeLensProvider, vscode.HoverProvider, v
       this.revealed.delete(key);
     }
     this.refresh();
+    this.lensesChanged.fire();
   }
 
   private async setPresentationMode(on: boolean): Promise<void> {
