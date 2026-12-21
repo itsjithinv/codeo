@@ -1,0 +1,27 @@
+{
+  "$comment": "The source.rust grammar matches a line comment as one regex, so other injections cannot reach inside it. This begin/end rule keeps the grammar's own scope names and lets the code-tag injection apply.",
+  "scopeName": "codeo.line-comments-rust.injection",
+  "injectionSelector": "L:source.rust -comment -string",
+  "patterns": [
+    {
+      "begin": "(///)",
+      "beginCaptures": {
+        "1": {
+          "name": "punctuation.definition.comment.rust"
+        }
+      },
+      "end": "$",
+      "name": "comment.line.documentation.rust"
+    },
+    {
+      "begin": "(//)",
+      "beginCaptures": {
+        "1": {
+          "name": "punctuation.definition.comment.rust"
+        }
+      },
+      "end": "$",
+      "name": "comment.line.double-slash.rust"
+    }
+  ]
+}

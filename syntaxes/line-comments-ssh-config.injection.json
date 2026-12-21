@@ -1,0 +1,12 @@
+{
+  "$comment": "The source.config.ssh grammar matches a line comment as one regex, so other injections cannot reach inside it. This begin/end rule keeps the grammar's own scope names and lets the code-tag injection apply.",
+  "scopeName": "codeo.line-comments-ssh-config.injection",
+  "injectionSelector": "L:source.config.ssh -comment -string",
+  "patterns": [
+    {
+      "begin": "^\\s*#",
+      "end": "$",
+      "name": "comment.line.hash.azcli"
+    }
+  ]
+}

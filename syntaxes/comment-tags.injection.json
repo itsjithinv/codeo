@@ -1,0 +1,19 @@
+{
+  "$comment": "Scopes code tags such as TODO and FIXME inside comments. Only the tag word is scoped; the rest of the comment keeps its color.",
+  "scopeName": "codeo.comment-tags.injection",
+  "injectionSelector": "L:comment",
+  "patterns": [
+    {
+      "match": "\\b(?:FIXME|BUG|XXX)\\b",
+      "name": "keyword.codetag.fix.codeo"
+    },
+    {
+      "match": "\\b(?:TODO|HACK)\\b",
+      "name": "keyword.codetag.todo.codeo"
+    },
+    {
+      "match": "\\bNOTE\\b",
+      "name": "keyword.codetag.note.codeo"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "$comment": "The source.dockerfile grammar matches a line comment as one regex, so other injections cannot reach inside it. This begin/end rule keeps the grammar's own scope names and lets the code-tag injection apply.",
+  "scopeName": "codeo.line-comments-dockerfile.injection",
+  "injectionSelector": "L:source.dockerfile -comment -string",
+  "patterns": [
+    {
+      "begin": "^(\\s*)(#)",
+      "beginCaptures": {
+        "1": {
+          "name": "punctuation.whitespace.comment.leading.dockerfile"
+        },
+        "2": {
+          "name": "punctuation.definition.comment.dockerfile"
+        }
+      },
+      "end": "$",
+      "name": "comment.line.number-sign.dockerfile"
+    }
+  ]
+}

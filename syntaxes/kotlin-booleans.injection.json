@@ -1,0 +1,15 @@
+{
+  "$comment": "The Kotlin grammar tags true, false and null alike as constant.language.kotlin. This gives true and false their own boolean scopes so the theme can color them.",
+  "scopeName": "codeo.kotlin-booleans.injection",
+  "injectionSelector": "L:source.kotlin -comment -string, L:source.kotlin entity.string.template.element.kotlin",
+  "patterns": [
+    {
+      "match": "\\btrue\\b",
+      "name": "constant.language.boolean.true.kotlin"
+    },
+    {
+      "match": "\\bfalse\\b",
+      "name": "constant.language.boolean.false.kotlin"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "$comment": "The source.java-properties grammar matches a line comment as one regex, so other injections cannot reach inside it. This begin/end rule keeps the grammar's own scope names and lets the code-tag injection apply.",
+  "scopeName": "codeo.line-comments-java-properties.injection",
+  "injectionSelector": "L:source.java-properties -comment -string",
+  "patterns": [
+    {
+      "begin": "^(\\s*)([#!])",
+      "beginCaptures": {
+        "1": {
+          "name": "punctuation.whitespace.comment.leading.java-properties"
+        },
+        "2": {
+          "name": "punctuation.definition.comment.java-properties"
+        }
+      },
+      "end": "$",
+      "name": "comment.line.java-properties"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "$comment": "The source.kotlin grammar matches a line comment as one regex, so other injections cannot reach inside it. This begin/end rule keeps the grammar's own scope names and lets the code-tag injection apply.",
+  "scopeName": "codeo.line-comments-kotlin.injection",
+  "injectionSelector": "L:source.kotlin -comment -string",
+  "patterns": [
+    {
+      "begin": "\\s*(//)",
+      "beginCaptures": {
+        "1": {
+          "name": "punctuation.definition.comment.kotlin"
+        }
+      },
+      "end": "$",
+      "name": "comment.line.double-slash.kotlin"
+    }
+  ]
+}

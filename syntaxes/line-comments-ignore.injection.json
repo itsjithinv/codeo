@@ -1,0 +1,12 @@
+{
+  "$comment": "The source.ignore grammar matches a line comment as one regex, so other injections cannot reach inside it. This begin/end rule keeps the grammar's own scope names and lets the code-tag injection apply.",
+  "scopeName": "codeo.line-comments-ignore.injection",
+  "injectionSelector": "L:source.ignore -comment -string",
+  "patterns": [
+    {
+      "begin": "^#",
+      "end": "$",
+      "name": "comment.line.number-sign.ignore"
+    }
+  ]
+}

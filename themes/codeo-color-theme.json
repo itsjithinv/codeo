@@ -205,6 +205,30 @@
       }
     },
     {
+      "name": "Comment tag: FIXME, BUG, XXX",
+      "scope": "keyword.codetag.fix.codeo",
+      "settings": {
+        "foreground": "#ff5874",
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "name": "Comment tag: TODO, HACK",
+      "scope": "keyword.codetag.todo.codeo",
+      "settings": {
+        "foreground": "#FFEB95",
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "name": "Comment tag: NOTE",
+      "scope": "keyword.codetag.note.codeo",
+      "settings": {
+        "foreground": "#82b1ff",
+        "fontStyle": "bold"
+      }
+    },
+    {
       "name": "String",
       "scope": "string",
       "settings": {

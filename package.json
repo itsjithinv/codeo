@@ -18,7 +18,7 @@
     "Accessible Theme"
   ],
   "scripts": {
-    "build": "ts-node src/build-theme.ts",
+    "build": "ts-node src/build-theme.ts && ts-node src/build-grammars.ts",
     "vscode:prepublish": "npm run build",
     "package": "vsce package",
     "release": "vsce publish"
@@ -55,6 +55,191 @@
         "label": "Codeo Light (No Italics)",
         "uiTheme": "vs",
         "path": "./themes/codeo-light-color-theme-noitalic.json"
+      }
+    ],
+    "grammars": [
+      {
+        "scopeName": "codeo.comment-tags.injection",
+        "path": "./syntaxes/comment-tags.injection.json",
+        "injectTo": [
+          "source.asp.vb.net",
+          "source.batchfile",
+          "source.c",
+          "source.clojure",
+          "source.coffee",
+          "source.config.ssh",
+          "source.cpp",
+          "source.cs",
+          "source.css",
+          "source.css.less",
+          "source.css.scss",
+          "source.cuda-cpp",
+          "source.dart",
+          "source.dockerfile",
+          "source.dotenv",
+          "source.editorconfig",
+          "source.elixir",
+          "source.erlang",
+          "source.fsharp",
+          "source.go",
+          "source.gradle-build",
+          "source.gradle-kotlin-dsl",
+          "source.groovy",
+          "source.haskell",
+          "source.hcl",
+          "source.hlsl",
+          "source.ignore",
+          "source.ini",
+          "source.java",
+          "source.java-properties",
+          "source.js",
+          "source.js.jsx",
+          "source.json.comments",
+          "source.julia",
+          "source.kotlin",
+          "source.lua",
+          "source.makefile",
+          "source.nix",
+          "source.objc",
+          "source.objcpp",
+          "source.perl",
+          "source.perl.6",
+          "source.php",
+          "source.powershell",
+          "source.python",
+          "source.r",
+          "source.ruby",
+          "source.rust",
+          "source.scala",
+          "source.shaderlab",
+          "source.shell",
+          "source.sql",
+          "source.svelte",
+          "source.swift",
+          "source.terraform",
+          "source.toml",
+          "source.ts",
+          "source.tsx",
+          "source.vue",
+          "source.yaml",
+          "source.zig",
+          "text.html.basic",
+          "text.html.cshtml",
+          "text.html.derivative",
+          "text.html.handlebars",
+          "text.html.markdown",
+          "text.html.php",
+          "text.html.vue",
+          "text.pug",
+          "text.tex.latex",
+          "text.xml",
+          "text.xml.xsl"
+        ]
+      },
+      {
+        "scopeName": "codeo.line-comments-kotlin.injection",
+        "path": "./syntaxes/line-comments-kotlin.injection.json",
+        "injectTo": [
+          "source.kotlin"
+        ]
+      },
+      {
+        "scopeName": "codeo.line-comments-csharp.injection",
+        "path": "./syntaxes/line-comments-csharp.injection.json",
+        "injectTo": [
+          "source.cs"
+        ]
+      },
+      {
+        "scopeName": "codeo.line-comments-dart.injection",
+        "path": "./syntaxes/line-comments-dart.injection.json",
+        "injectTo": [
+          "source.dart"
+        ]
+      },
+      {
+        "scopeName": "codeo.line-comments-rust.injection",
+        "path": "./syntaxes/line-comments-rust.injection.json",
+        "injectTo": [
+          "source.rust"
+        ]
+      },
+      {
+        "scopeName": "codeo.line-comments-fsharp.injection",
+        "path": "./syntaxes/line-comments-fsharp.injection.json",
+        "injectTo": [
+          "source.fsharp"
+        ]
+      },
+      {
+        "scopeName": "codeo.line-comments-groovy.injection",
+        "path": "./syntaxes/line-comments-groovy.injection.json",
+        "injectTo": [
+          "source.groovy"
+        ]
+      },
+      {
+        "scopeName": "codeo.line-comments-less.injection",
+        "path": "./syntaxes/line-comments-less.injection.json",
+        "injectTo": [
+          "source.css.less"
+        ]
+      },
+      {
+        "scopeName": "codeo.line-comments-jsonc.injection",
+        "path": "./syntaxes/line-comments-jsonc.injection.json",
+        "injectTo": [
+          "source.json.comments"
+        ]
+      },
+      {
+        "scopeName": "codeo.line-comments-shell.injection",
+        "path": "./syntaxes/line-comments-shell.injection.json",
+        "injectTo": [
+          "source.shell"
+        ]
+      },
+      {
+        "scopeName": "codeo.line-comments-dockerfile.injection",
+        "path": "./syntaxes/line-comments-dockerfile.injection.json",
+        "injectTo": [
+          "source.dockerfile"
+        ]
+      },
+      {
+        "scopeName": "codeo.line-comments-dotenv.injection",
+        "path": "./syntaxes/line-comments-dotenv.injection.json",
+        "injectTo": [
+          "source.dotenv"
+        ]
+      },
+      {
+        "scopeName": "codeo.line-comments-ignore.injection",
+        "path": "./syntaxes/line-comments-ignore.injection.json",
+        "injectTo": [
+          "source.ignore"
+        ]
+      },
+      {
+        "scopeName": "codeo.line-comments-java-properties.injection",
+        "path": "./syntaxes/line-comments-java-properties.injection.json",
+        "injectTo": [
+          "source.java-properties"
+        ]
+      },
+      {
+        "scopeName": "codeo.line-comments-ssh-config.injection",
+        "path": "./syntaxes/line-comments-ssh-config.injection.json",
+        "injectTo": [
+          "source.config.ssh"
+        ]
+      },
+      {
+        "scopeName": "codeo.kotlin-booleans.injection",
+        "path": "./syntaxes/kotlin-booleans.injection.json",
+        "injectTo": [
+          "source.kotlin"
+        ]
       }
     ]
   },

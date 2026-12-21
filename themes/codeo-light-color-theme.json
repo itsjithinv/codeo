@@ -174,6 +174,30 @@
       }
     },
     {
+      "name": "Comment tag: FIXME, BUG, XXX",
+      "scope": "keyword.codetag.fix.codeo",
+      "settings": {
+        "foreground": "#d3423e",
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "name": "Comment tag: TODO, HACK",
+      "scope": "keyword.codetag.todo.codeo",
+      "settings": {
+        "foreground": "#a06200",
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "name": "Comment tag: NOTE",
+      "scope": "keyword.codetag.note.codeo",
+      "settings": {
+        "foreground": "#4876d6",
+        "fontStyle": "bold"
+      }
+    },
+    {
       "name": "String",
       "scope": "string",
       "settings": {
@@ -256,7 +280,7 @@
       "name": "Boolean (true)",
       "scope": "constant.language.boolean.true",
       "settings": {
-        "foreground": "#bc5454",
+        "foreground": "#0c7d43",
         "fontStyle": "bold"
       }
     },

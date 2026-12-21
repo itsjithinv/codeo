@@ -14,6 +14,31 @@ export class GeneralTokenColorConfig extends AbstractTokenColorsConfig {
           fontStyle: this.fontStyle,
         },
       },
+      // Code tags inside comments, scoped by syntaxes/comment-tags.injection.json.
+      {
+        name: 'Comment tag: FIXME, BUG, XXX',
+        scope: 'keyword.codetag.fix.codeo',
+        settings: {
+          foreground: this.theme.commentTagFix,
+          fontStyle: 'bold',
+        },
+      },
+      {
+        name: 'Comment tag: TODO, HACK',
+        scope: 'keyword.codetag.todo.codeo',
+        settings: {
+          foreground: this.theme.commentTagTodo,
+          fontStyle: 'bold',
+        },
+      },
+      {
+        name: 'Comment tag: NOTE',
+        scope: 'keyword.codetag.note.codeo',
+        settings: {
+          foreground: this.theme.commentTagNote,
+          fontStyle: 'bold',
+        },
+      },
       {
         name: 'String',
         scope: 'string',

@@ -1,0 +1,17 @@
+{
+  "$comment": "The source.css.less grammar matches a line comment as one regex, so other injections cannot reach inside it. This begin/end rule keeps the grammar's own scope names and lets the code-tag injection apply.",
+  "scopeName": "codeo.line-comments-less.injection",
+  "injectionSelector": "L:source.css.less -comment -string -meta.function-call",
+  "patterns": [
+    {
+      "begin": "(?<![:(])(//)",
+      "beginCaptures": {
+        "1": {
+          "name": "punctuation.definition.comment.less"
+        }
+      },
+      "end": "$",
+      "name": "comment.line.double-slash.less"
+    }
+  ]
+}

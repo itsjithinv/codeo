@@ -208,6 +208,9 @@ export const DarkColors = {
 
   // Comments
   comment: '#0d8633',
+  commentTagFix: '#ff5874',
+  commentTagTodo: '#FFEB95',
+  commentTagNote: '#82b1ff',
   doubleSlashedComment: '#0d8633',
 
   // global settings

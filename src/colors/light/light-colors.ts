@@ -210,6 +210,9 @@ export const LightColors: Palette = {
 
   // Comments
   comment: '#989fb1',
+  commentTagFix: '#d3423e',
+  commentTagTodo: '#a06200',
+  commentTagNote: '#4876d6',
   doubleSlashedComment: '#939dbb',
 
   // global settings
@@ -263,7 +266,7 @@ export const LightColors: Palette = {
   punctuationDefinitionStringMarkdown: '#4876d6',
 
   booleanFalse: '#bc5454',
-  booleanTrue: '#bc5454',
+  booleanTrue: '#0c7d43',
 
   objectComma: '#ffffff',
   variableParameterFunction: '#0c969b',

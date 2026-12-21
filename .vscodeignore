@@ -1,4 +1,4 @@
-# Only the theme files, manifest, icon, README, CHANGELOG and LICENSE ship.
+# Only the theme files, the injection grammars (Kotlin booleans, comment tags), manifest, icon, README, CHANGELOG and LICENSE ship.
 # README images are linked from the repository, so they are not packaged.
 
 # Source and build tooling
