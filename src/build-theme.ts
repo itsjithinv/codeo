@@ -1,6 +1,7 @@
 import { DarkColors } from './colors/dark/dark-colors';
 import { Palette } from './colors/palette';
 import { LightColors } from './colors/light/light-colors';
+import { MidnightColors } from './colors/midnight/midnight-colors';
 import { GeneralConfig } from './configs/general.config';
 import { ActivityBarConfig } from './configs/activity-bar.config';
 import { BreadCrumbConfig } from './configs/breadcrumb.config';
@@ -157,7 +158,7 @@ function buildTheme({ theme, type, name, outFile, fontStyleOverride }: {
   console.log(`Built: ${outFile}`);
 }
 
-// Build all four variants
+// Build every variant
 buildTheme({
   theme: DarkColors,
   type: 'dark',
@@ -184,5 +185,19 @@ buildTheme({
   type: 'light',
   name: 'Codeo Light (No Italic)',
   outFile: 'codeo-light-color-theme-noitalic.json',
+  fontStyleOverride: '',
+});
+buildTheme({
+  theme: MidnightColors,
+  type: 'dark',
+  name: 'Codeo Midnight',
+  outFile: 'codeo-midnight-color-theme.json',
+  fontStyleOverride: 'italic'
+});
+buildTheme({
+  theme: MidnightColors,
+  type: 'dark',
+  name: 'Codeo Midnight (No Italic)',
+  outFile: 'codeo-midnight-color-theme-noitalic.json',
   fontStyleOverride: '',
 }); 

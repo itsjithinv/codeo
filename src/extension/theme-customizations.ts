@@ -11,10 +11,22 @@ type ThemeScoped = Record<string, Record<string, unknown>>;
 const RULE_MARK = 'codeo:';
 const OWNED_COLORS_KEY = 'codeo.ownedColorKeys';
 
-const VARIANTS = {
-  dark: { themes: ['Codeo', 'Codeo (No Italics)'], italicTheme: 'Codeo', themeFile: 'themes/codeo-color-theme.json' },
-  light: { themes: ['Codeo Light', 'Codeo Light (No Italics)'], italicTheme: 'Codeo Light', themeFile: 'themes/codeo-light-color-theme.json' },
-} as const;
+/**
+ * The themes each codeo.<variant>Colors group applies to. A theme with a themeFile has italics,
+ * which the codeo.italics setting can switch off using that file's rules.
+ */
+const VARIANTS: Record<'dark' | 'light', { name: string; themeFile?: string }[]> = {
+  dark: [
+    { name: 'Codeo', themeFile: 'themes/codeo-color-theme.json' },
+    { name: 'Codeo (No Italics)' },
+    { name: 'Codeo Midnight', themeFile: 'themes/codeo-midnight-color-theme.json' },
+    { name: 'Codeo Midnight (No Italics)' },
+  ],
+  light: [
+    { name: 'Codeo Light', themeFile: 'themes/codeo-light-color-theme.json' },
+    { name: 'Codeo Light (No Italics)' },
+  ],
+};
 
 /** Token color settings: setting name under codeo.<variant>Colors → scope it colors. */
 const TOKEN_COLORS: { setting: string; scope: string; boldSetting: string }[] = [
@@ -84,7 +96,7 @@ export class ThemeCustomizations {
     const rulesByTheme = new Map<string, TextMateRule[]>();
     const colorsByTheme = new Map<string, Record<string, string>>();
 
-    for (const [variant, { themes, italicTheme, themeFile }] of Object.entries(VARIANTS)) {
+    for (const [variant, themes] of Object.entries(VARIANTS)) {
       const colorRules: TextMateRule[] = [];
       for (const { setting, scope, boldSetting } of TOKEN_COLORS) {
         const color = customColor(config, `${variant}Colors.${setting}`);
@@ -104,11 +116,11 @@ export class ThemeCustomizations {
           workbench[key] = color;
         }
       }
-      for (const theme of themes) {
-        const noItalics = !italics && theme === italicTheme ? await this.noItalicRules(themeFile) : [];
+      for (const { name, themeFile } of themes) {
+        const noItalics = !italics && themeFile ? await this.noItalicRules(themeFile) : [];
         // Italic resets first, so the tag and boolean rules (more specific) still apply on top.
-        rulesByTheme.set(theme, [...noItalics, ...colorRules]);
-        colorsByTheme.set(theme, workbench);
+        rulesByTheme.set(name, [...noItalics, ...colorRules]);
+        colorsByTheme.set(name, workbench);
       }
     }
 

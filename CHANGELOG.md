@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## [Unreleased]
+### Added
+- **Codeo Midnight** and **Codeo Midnight (No Italics)**: Codeo's syntax colors on true black, for OLED screens. The editor, side bar, panels and status bar are pure black, and menus, Quick Open and other floating widgets use near-black surfaces. The `codeo.darkColors.*` and `codeo.italics` settings apply to them too.
+
+### Fixed
+- Codeo themes now apply in VS Code's Agents window. Since 1.3.0 added extension code, VS Code skipped Codeo there and showed its default gray theme, because the Agents window only loads extensions with code that say they support it.
+
 ## [1.4.0] - 2026-12-21
 ### Added
 - Secrets in config files are masked: values of keys such as `password`, `api_key`, `client_secret` and `authToken` in YAML, JSON, TOML, INI, `.properties`, `.tfvars`, `.npmrc` and similar files, including docker-compose `- KEY=value` lists and YAML block values

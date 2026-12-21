@@ -7,7 +7,7 @@
 ![Visual Studio Marketplace Version](https://img.shields.io/visual-studio-marketplace/v/JithinVijayan.codeo)
 [![Preview in vscode.dev](https://img.shields.io/badge/preview%20in-vscode.dev-blue)](https://vscode.dev/theme/JithinVijayan.codeo)
 
-Codeo is a Visual Studio Code theme for long, late-night coding sessions. Its dark navy palette keeps contrast for the code you read and keeps the rest of the editor quiet, with a matching light theme for daytime.
+Codeo is a Visual Studio Code theme for long, late-night coding sessions. Its dark navy palette keeps contrast for the code you read and keeps the rest of the editor quiet, with a true black version for OLED screens and a matching light theme for daytime.
 
 Codeo also hides secrets on screen, so you can share your screen or present without leaking them: every value in `.env` files, passwords, tokens and keys in config files, and any line of code you mark with `// @secret`.
 
@@ -17,6 +17,8 @@ Codeo also hides secrets on screen, so you can share your screen or present with
 
 - [Installation](#installation)
 - [Themes](#themes)
+  - [Codeo Midnight](#codeo-midnight)
+  - [Agents window](#agents-window)
 - [Features](#features)
   - [Comment tags](#comment-tags)
   - [Hide .env values](#hide-env-values)
@@ -50,8 +52,26 @@ Codeo needs VS Code 1.80 or later, and also works in VS Code for the Web.
 | **Codeo (No Italics)** | Dark theme without italics |
 | **Codeo Light** | Light theme with italic keywords and comments |
 | **Codeo Light (No Italics)** | Light theme without italics |
+| **Codeo Midnight** | Codeo on true black, for OLED screens, with italic keywords and comments |
+| **Codeo Midnight (No Italics)** | Codeo Midnight without italics |
+
+## Codeo Midnight
+
+Codeo Midnight has the same syntax colors as Codeo, on a pure black background. On an OLED screen, black pixels are switched off, so the editor, side bar and panels use less power and look deeper. Menus, Quick Open and other floating widgets use near-black surfaces, so they still stand out.
+
+![Codeo Midnight: the Explorer and a TypeScript file on a pure black background](resouces/codeo-midnight.png)
+
+The `codeo.darkColors.*` settings apply to Codeo Midnight too.
 
 To drop italics without switching themes, turn off **Codeo: Italics** in [Settings](#settings).
+
+## Agents window
+
+Every Codeo theme also applies to VS Code's Agents window, where you start and follow agent sessions. Files you open there get the same syntax colors, and `.env` values, config secrets and `@secret` lines stay masked.
+
+![The VS Code Agents window in Codeo: the Sessions list, the new session prompt, and payments.ts with its @secret values masked](resouces/agents-window.png)
+
+The Agents window only loads extensions that say they support it. Before 1.5.0, Codeo did not, so the window used VS Code's default gray theme. If you see that gray, update Codeo.
 
 # Features
 
@@ -132,10 +152,10 @@ Run **Codeo: Open Settings** from the Command Palette, or click the gear next to
 
 | Setting | Default | Description |
 | --- | --- | --- |
-| `codeo.italics` | `true` | Italic keywords and comments in Codeo and Codeo Light |
+| `codeo.italics` | `true` | Italic keywords and comments in Codeo, Codeo Light and Codeo Midnight |
 | `codeo.commentTags.bold` | `true` | Bold comment tags |
 | `codeo.booleans.bold` | `true` | Bold `true` and `false` |
-| `codeo.darkColors.*` | theme colors | Colors in Codeo and Codeo (No Italics) |
+| `codeo.darkColors.*` | theme colors | Colors in Codeo, Codeo Midnight and their No Italics versions |
 | `codeo.lightColors.*` | theme colors | Colors in Codeo Light and Codeo Light (No Italics) |
 | `codeo.envMask.enabled` | `true` | Mask values in `.env` files |
 | `codeo.envMask.filePatterns` | `.env`, `.env.*`, `*.env` | File names to mask |

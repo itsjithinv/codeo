@@ -13,6 +13,8 @@
     "Theme",
     "Dark Theme",
     "Light Theme",
+    "OLED",
+    "Black Theme",
     "Codeo",
     "Codeo Light",
     "Accessible Theme",
@@ -58,7 +60,10 @@
     "untrustedWorkspaces": {
       "supported": true
     },
-    "virtualWorkspaces": true
+    "virtualWorkspaces": true,
+    "agentsWindow": {
+      "supported": true
+    }
   },
   "contributes": {
     "themes": [
@@ -81,6 +86,16 @@
         "label": "Codeo Light (No Italics)",
         "uiTheme": "vs",
         "path": "./themes/codeo-light-color-theme-noitalic.json"
+      },
+      {
+        "label": "Codeo Midnight",
+        "uiTheme": "vs-dark",
+        "path": "./themes/codeo-midnight-color-theme.json"
+      },
+      {
+        "label": "Codeo Midnight (No Italics)",
+        "uiTheme": "vs-dark",
+        "path": "./themes/codeo-midnight-color-theme-noitalic.json"
       }
     ],
     "commands": [
@@ -321,7 +336,7 @@
             "type": "boolean",
             "default": true,
             "order": 1,
-            "markdownDescription": "Italic keywords and comments in **Codeo** and **Codeo Light**. Turn off to drop italics, the same as the No Italics variants."
+            "markdownDescription": "Italic keywords and comments in **Codeo**, **Codeo Light** and **Codeo Midnight**. Turn off to drop italics, the same as the No Italics variants."
           },
           "codeo.commentTags.bold": {
             "type": "boolean",
@@ -348,7 +363,7 @@
             "order": 1,
             "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
             "patternErrorMessage": "Use a hex color such as #ff5874.",
-            "markdownDescription": "Color of `FIXME`, `BUG` and `XXX` in comments in Codeo and Codeo (No Italics). Reset the setting to go back to the theme color."
+            "markdownDescription": "Color of `FIXME`, `BUG` and `XXX` in comments in Codeo, Codeo Midnight and their No Italics versions. Reset the setting to go back to the theme color."
           },
           "codeo.darkColors.todoTag": {
             "type": "string",
@@ -357,7 +372,7 @@
             "order": 2,
             "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
             "patternErrorMessage": "Use a hex color such as #ff5874.",
-            "markdownDescription": "Color of `TODO` and `HACK` in comments in Codeo and Codeo (No Italics). Reset the setting to go back to the theme color."
+            "markdownDescription": "Color of `TODO` and `HACK` in comments in Codeo, Codeo Midnight and their No Italics versions. Reset the setting to go back to the theme color."
           },
           "codeo.darkColors.noteTag": {
             "type": "string",
@@ -366,7 +381,7 @@
             "order": 3,
             "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
             "patternErrorMessage": "Use a hex color such as #ff5874.",
-            "markdownDescription": "Color of `NOTE` in comments in Codeo and Codeo (No Italics). Reset the setting to go back to the theme color."
+            "markdownDescription": "Color of `NOTE` in comments in Codeo, Codeo Midnight and their No Italics versions. Reset the setting to go back to the theme color."
           },
           "codeo.darkColors.true": {
             "type": "string",
@@ -375,7 +390,7 @@
             "order": 4,
             "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
             "patternErrorMessage": "Use a hex color such as #ff5874.",
-            "markdownDescription": "Color of `true` in Codeo and Codeo (No Italics). Reset the setting to go back to the theme color."
+            "markdownDescription": "Color of `true` in Codeo, Codeo Midnight and their No Italics versions. Reset the setting to go back to the theme color."
           },
           "codeo.darkColors.false": {
             "type": "string",
@@ -384,7 +399,7 @@
             "order": 5,
             "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
             "patternErrorMessage": "Use a hex color such as #ff5874.",
-            "markdownDescription": "Color of `false` in Codeo and Codeo (No Italics). Reset the setting to go back to the theme color."
+            "markdownDescription": "Color of `false` in Codeo, Codeo Midnight and their No Italics versions. Reset the setting to go back to the theme color."
           },
           "codeo.darkColors.cursor": {
             "type": "string",
@@ -393,7 +408,7 @@
             "order": 6,
             "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
             "patternErrorMessage": "Use a hex color such as #ff5874.",
-            "markdownDescription": "Cursor color in Codeo and Codeo (No Italics). Reset the setting to go back to the theme color."
+            "markdownDescription": "Cursor color in Codeo, Codeo Midnight and their No Italics versions. Reset the setting to go back to the theme color."
           },
           "codeo.darkColors.selection": {
             "type": "string",
@@ -402,7 +417,7 @@
             "order": 7,
             "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
             "patternErrorMessage": "Use a hex color such as #ff5874.",
-            "markdownDescription": "Selection background in Codeo and Codeo (No Italics). Reset the setting to go back to the theme color."
+            "markdownDescription": "Selection background in Codeo, Codeo Midnight and their No Italics versions. Reset the setting to go back to the theme color."
           },
           "codeo.darkColors.lineHighlight": {
             "type": "string",
@@ -411,7 +426,7 @@
             "order": 8,
             "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
             "patternErrorMessage": "Use a hex color such as #ff5874.",
-            "markdownDescription": "Current line highlight in Codeo and Codeo (No Italics). Reset the setting to go back to the theme color."
+            "markdownDescription": "Current line highlight in Codeo, Codeo Midnight and their No Italics versions. Reset the setting to go back to the theme color."
           }
         }
       },
