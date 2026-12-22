@@ -1,30 +1,49 @@
 {
   "name": "codeo",
-  "displayName": "Codeo Theme",
-  "description": "Codeo is a dynamic and visually stunning Visual Studio Code theme designed to improve focus and productivity. Codeo's clean design, rich color palette, and intuitive contrast provide a seamless coding experience for developers of all skill levels.",
+  "displayName": "Codeo Theme: Hide Secrets & Highlight Code Blocks",
+  "description": "Dark, light and OLED black theme for VS Code and Cursor. Hides .env values, passwords and API keys while you share your screen, highlights nested code blocks, and colors TODO, FIXME and NOTE comments.",
   "version": "1.5.1",
   "publisher": "JithinVijayan",
   "license": "MIT",
+  "homepage": "https://jithin.dev/codeo-vscode-theme",
+  "bugs": {
+    "url": "https://github.com/itsjithinv/codeo/issues"
+  },
   "repository": {
     "type": "git",
     "url": "https://github.com/itsjithinv/codeo"
   },
   "keywords": [
-    "Theme",
-    "Dark Theme",
-    "Light Theme",
-    "OLED",
-    "Black Theme",
-    "Codeo",
-    "Codeo Light",
-    "Accessible Theme",
+    "theme",
+    "dark theme",
+    "light theme",
+    "oled",
+    "black theme",
+    "midnight",
+    "codeo",
+    "hide secrets",
+    "secret masking",
     "dotenv",
     "env",
-    "secrets",
-    "presentation",
-    "TODO",
     "api keys",
-    "screen sharing"
+    "passwords",
+    "screen sharing",
+    "presentation mode",
+    "streamer mode",
+    "block highlighting",
+    "code blocks",
+    "bracket highlighting",
+    "scope highlighting",
+    "nested blocks",
+    "tree-sitter",
+    "todo",
+    "fixme",
+    "comment tags",
+    "todo highlight",
+    "cursor",
+    "italic",
+    "accessible theme",
+    "productivity"
   ],
   "scripts": {
     "build": "ts-node src/build-theme.ts && ts-node src/build-grammars.ts && ts-node src/build-parsers.ts && npm run bundle",
@@ -44,6 +63,7 @@
   },
   "categories": [
     "Themes",
+    "Visualization",
     "Other"
   ],
   "icon": "codeo-dark.png",
@@ -574,7 +594,7 @@
           "codeo.blocks.singleLineBlocks": {
             "type": "boolean",
             "default": false,
-            "markdownDescription": "Also draw blocks whose content fits on one line, such as the arguments of `call(a, b)`. The block the cursor is in is drawn either way.",
+            "markdownDescription": "Also draw blocks that open and close on the same line, such as the arguments of `call(a, b)`. Blocks whose brackets are on different lines are always drawn, even when their content fits on one line. The block the cursor is in is drawn either way.",
             "order": 7
           },
           "codeo.blocks.backgrounds": {

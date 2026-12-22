@@ -1,20 +1,45 @@
-<p align="left">
-    <img src="https://raw.githubusercontent.com/itsjithinv/codeo/main/codeo-dark.png" width="80" />
-    <h1 align="left">Codeo</h1>
+<p align="center">
+  <img src="https://raw.githubusercontent.com/itsjithinv/codeo/main/codeo-dark.png" width="96" alt="Codeo theme logo" />
 </p>
 
-![VS Code Marketplace Installs](https://img.shields.io/visual-studio-marketplace/i/JithinVijayan.codeo)
-![Visual Studio Marketplace Version](https://img.shields.io/visual-studio-marketplace/v/JithinVijayan.codeo)
-[![Preview in vscode.dev](https://img.shields.io/badge/preview%20in-vscode.dev-blue)](https://vscode.dev/theme/JithinVijayan.codeo)
+<h1 align="center">Codeo: VS Code Theme That Hides Secrets and Highlights Code Blocks</h1>
 
-Codeo is a Visual Studio Code theme for long, late-night coding sessions. Its dark navy palette keeps contrast for the code you read and keeps the rest of the editor quiet, with a true black version for OLED screens and a matching light theme for daytime.
+<p align="center">
+  A dark, light and true black OLED theme for Visual Studio Code and Cursor. It hides passwords, API keys and <code>.env</code> values while you share your screen, draws a box around every nested code block, and makes TODO, FIXME and NOTE comments stand out.
+</p>
 
-Codeo also hides secrets on screen, so you can share your screen or present without leaking them: every value in `.env` files, passwords, tokens and keys in config files, and any line of code you mark with `// @secret`.
+<p align="center">
+  <a href="https://marketplace.visualstudio.com/items?itemName=JithinVijayan.codeo"><img src="https://img.shields.io/visual-studio-marketplace/v/JithinVijayan.codeo?label=VS%20Code%20Marketplace" alt="Codeo on the Visual Studio Marketplace" /></a>
+  <a href="https://marketplace.visualstudio.com/items?itemName=JithinVijayan.codeo"><img src="https://img.shields.io/visual-studio-marketplace/i/JithinVijayan.codeo" alt="Codeo installs" /></a>
+  <a href="https://open-vsx.org/extension/JithinVijayan/codeo"><img src="https://img.shields.io/open-vsx/v/JithinVijayan/codeo?label=Open%20VSX" alt="Codeo on Open VSX" /></a>
+  <a href="https://vscode.dev/theme/JithinVijayan.codeo"><img src="https://img.shields.io/badge/preview%20in-vscode.dev-blue" alt="Preview Codeo in vscode.dev" /></a>
+  <a href="https://jithin.dev/codeo-vscode-theme"><img src="https://img.shields.io/badge/website-jithin.dev-7c5cfc" alt="Codeo website" /></a>
+</p>
 
-![Preview](preview.png)
+# Why Codeo
+
+- **Hide passwords, API keys and `.env` secrets on screen.** Every value in `.env` files, secret keys in YAML, JSON, TOML and other config files, and any line you mark with `// @secret` is masked while you share your screen, stream or record. Your files never change. [More](#hide-env-values)
+- **See every code block at a glance.** Codeo draws a rounded box behind each nested function, loop, object and tag, found with tree-sitter, and outlines the block your cursor is in. [More](#block-highlighting)
+- **TODO, FIXME and NOTE stand out.** Comment tags are colored and bold in about 70 languages, so the notes you left yourself are easy to find. [More](#comment-tags)
+- **Presentation mode for screen sharing.** One command hides every secret, makes the font bigger, and closes the side bar and minimap. Stop it and your layout comes back. [More](#presentation-mode)
+- **Dark, light and true black OLED themes.** Codeo, Codeo Light and Codeo Midnight, each with a No Italics version, made for long, late-night coding sessions. [More](#themes)
+- **Light on VS Code.** Block highlighting only draws the lines on screen, each language's parser loads the first time you open a file in it, and comment tags use VS Code's own syntax highlighting. Turn block highlighting off and none of its code runs.
+
+## Screenshots
+
+| Codeo | Codeo Light | Codeo Midnight |
+| :---: | :---: | :---: |
+| ![Codeo dark theme in VS Code with block highlighting, a masked @secret API key, and TODO, FIXME and NOTE comment tags](resouces/theme-codeo.png) | ![Codeo Light theme in VS Code with block highlighting, a masked @secret API key, and TODO, FIXME and NOTE comment tags](resouces/theme-codeo-light.png) | ![Codeo Midnight true black OLED theme in VS Code with block highlighting, a masked @secret API key, and TODO, FIXME and NOTE comment tags](resouces/theme-codeo-midnight.png) |
+
+## See it in action
+
+![Codeo in VS Code: moving the cursor outlines the code block it is in, then Show reveals a masked API key and Hide masks it again](resouces/codeo-demo.gif)
+
+As the cursor moves, the block it's in gets an outline. **Show** reveals the masked API key on line 7 and **Hide** masks it again.
 
 # Contents
 
+- [Why Codeo](#why-codeo)
 - [Installation](#installation)
 - [Themes](#themes)
   - [Codeo Midnight](#codeo-midnight)
@@ -26,6 +51,7 @@ Codeo also hides secrets on screen, so you can share your screen or present with
   - [Hide secrets in config files](#hide-secrets-in-config-files)
   - [Mark secrets in code](#mark-secrets-in-code)
   - [Presentation mode](#presentation-mode)
+- [FAQ](#faq)
 - [Settings](#settings)
 - [Customisation tips](#customisation-tips)
 - [Development](#development)
@@ -99,7 +125,7 @@ The first time it shows, Codeo offers to hide indent guides and bracket pair gui
 **Limits:**
 
 - Boxes are measured in characters, so they go out of line with word wrap, inlay hints, double-width characters (such as Chinese or Korean) and proportional fonts.
-- Lines with CodeLens links above them leave a small gap in the boxes, such as the **Show** links of masked secrets.
+- Boxes stretch over Codeo's own **Show** and **Hide** links between lines. CodeLens links from other extensions, such as reference counts or git blame, still leave a small gap, because an extension can't tell where another extension's links are.
 - Masked secrets are measured at the length of the mask, so boxes fit what you see whether a value is shown or hidden.
 - In languages without a tree-sitter parser, blocks are found by a light scanner, since VS Code doesn't share its syntax tokens with extensions. Unusual code can confuse it, such as a regular expression that holds brackets and comes right after a `)`.
 - The parsers make Codeo a larger download (about 2 MB, 24 MB once installed). They load only when a file in their language is opened.
@@ -177,6 +203,26 @@ To start and stop it:
 
 Presentation mode is saved as a setting, so it stays on after you restart VS Code until you stop it. Stopping resets the editor font zoom, including any zoom you set yourself while presenting.
 
+# FAQ
+
+**How do I hide `.env` values in VS Code while sharing my screen?**
+Install Codeo and pick one of its themes. Values in `.env`, `.env.*` and `*.env` files are masked right away, and **Codeo: Start Presentation Mode** keeps every secret hidden while you present. See [Hide .env values](#hide-env-values).
+
+**How do I hide API keys and passwords in code?**
+Put a `// @secret` comment above the line, or after the code on the same line. In config files such as YAML, JSON and TOML, keys like `password`, `api_key` and `token` are masked without a marker. See [Mark secrets in code](#mark-secrets-in-code).
+
+**How do I highlight code blocks or scopes in VS Code?**
+Codeo's block highlighting is on by default in Codeo, Codeo Light and Codeo Midnight. It boxes every nested block and outlines the one your cursor is in. See [Block highlighting](#block-highlighting).
+
+**How do I highlight TODO and FIXME comments?**
+Codeo colors `TODO`, `HACK`, `FIXME`, `BUG`, `XXX` and `NOTE` inside comments in about 70 languages, with no setup. See [Comment tags](#comment-tags).
+
+**Does Codeo work in Cursor, VSCodium and VS Code for the Web?**
+Yes. Install it from the [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=JithinVijayan.codeo) or [Open VSX](https://open-vsx.org/extension/JithinVijayan/codeo). It also works on [vscode.dev](https://vscode.dev/theme/JithinVijayan.codeo).
+
+**Does block highlighting slow VS Code down?**
+It only draws the lines on screen, reuses the parse of a file until you edit it, and moving the cursor only redraws the outline. Files over 1 MB are skipped. To turn it off, run **Codeo: Toggle Block Highlighting**.
+
 # Settings
 
 Run **Codeo: Open Settings** from the Command Palette, or click the gear next to Codeo in the color theme picker.
@@ -207,7 +253,7 @@ Run **Codeo: Open Settings** from the Command Palette, or click the gear next to
 | `codeo.blocks.maxDepth` | `10` | Deepest block with a box; `0` draws only the whole-file box, `-1` none |
 | `codeo.blocks.fileBlock` | `false` | Also draw a box around the whole file |
 | `codeo.blocks.highlightFocused` | `true` | Outline and tint the block the cursor is in (`nested` style) |
-| `codeo.blocks.singleLineBlocks` | `false` | Also draw blocks whose content fits on one line |
+| `codeo.blocks.singleLineBlocks` | `false` | Also draw blocks that open and close on the same line |
 | `codeo.blocks.backgrounds` | `true` | Fill the boxes; off draws borders only |
 | `codeo.blocks.borderWidth` | `1` | Border width in pixels |
 | `codeo.blocks.focusBorderWidth` | `2` | Border width of the focused block in pixels |
