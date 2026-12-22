@@ -52,13 +52,18 @@ export function blockContains(lines: string[], block: Region, position: Position
 
 /**
  * Whether the position is on the block's header: from the line of its opening bracket, tag or header line
- * to its content, and from its content to its closing bracket. On the opening line, code after a block from
+ * to its content, and from its content to its closing bracket; a block on one line holds only its own
+ * brackets. On the opening line, code after a block from
  * earlier lines that closes there, as in "} else {", belongs to the new block.
  */
 function headerContains(previous: Block | undefined, block: Block, position: Position): boolean {
   const opener = block.opener ?? block.start;
   const last = block.closerEnd ?? block.end;
   if (position.line < opener.line || position.line > last.line) {
+    return false;
+  }
+  // A block that opens and closes on one line, as in "push(payment);", holds only its own brackets.
+  if (opener.line === last.line && (position.ch < opener.ch || position.ch > last.ch)) {
     return false;
   }
   if (position.line === opener.line && previous) {

@@ -164,3 +164,12 @@ test('an indentation header selects its block', () => {
   const root = findBlocks(lines, 'python')!;
   assert.deepEqual(focusedBlock(lines, root, { line: 1, ch: 6 })?.start, { line: 2, ch: 8 });
 });
+
+test('a block on one line takes the focus only inside its brackets', () => {
+  const lines = ['try {', '  const x = 1;', '  payments.push(payment);', '}'];
+  const root = findBlocks(lines, 'javascript')!;
+  const at = (line: number, ch: number) => focusedBlock(lines, root, { line, ch })?.start;
+  // After the semicolon, the try body holds the cursor, not the call's parentheses.
+  assert.deepEqual(at(2, 25), { line: 1, ch: 2 });
+  assert.deepEqual(at(2, 18), { line: 2, ch: 16 });
+});

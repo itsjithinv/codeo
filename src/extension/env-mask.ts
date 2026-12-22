@@ -304,6 +304,14 @@ export class EnvMask implements vscode.CodeLensProvider, vscode.HoverProvider, v
     return lenses;
   }
 
+  /**
+   * The lines with a Show, Hide or file-wide link above them. VS Code makes room for the links between
+   * lines, and block highlighting stretches its boxes over that room.
+   */
+  lensLines(document: vscode.TextDocument): number[] {
+    return [...new Set(this.provideCodeLenses(document).map(lens => lens.range.start.line))];
+  }
+
   /** A hover on a value with a link to show or hide it, for when CodeLens is turned off. */
   provideHover(document: vscode.TextDocument, position: vscode.Position): vscode.Hover | undefined {
     if (!this.settings.showToggleButtons || this.settings.presentationMode || !this.hasSecrets(document)) {

@@ -116,3 +116,10 @@ test('an inner box sharing the focused block’s left edge cannot hide its outli
   assert.ok(inner.some(p => p.left === outline[0].left), 'the inner box shares the left edge');
   assert.ok(outline.every(p => p.depth === 1));
 });
+
+test('a block whose brackets are on different lines is drawn even when its content fits on one line', () => {
+  assert.deepEqual(pieces(['call(', '    a, b);']), ['1 d1 box 4-8 top bottom']);
+  assert.deepEqual(pieces(['if (x) {', '  a();', '}']), ['1 d1 box 2-6 top bottom']);
+  // Opening and closing on the same line still needs singleLineBlocks.
+  assert.deepEqual(pieces(['f(a, b);']), []);
+});

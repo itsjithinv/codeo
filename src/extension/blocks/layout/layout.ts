@@ -35,7 +35,7 @@ export interface Piece {
 export interface LayoutSettings {
   /** Deepest block drawn: 0 draws only the whole-file block, -1 draws none. */
   maxDepth: number;
-  /** Draw blocks whose content fits on one line. The focus layer draws the focused one either way. */
+  /** Draw blocks that open and close on the same line. The focus layer draws the focused one either way. */
   singleLineBlocks: boolean;
   /** Draw a box around the whole file (depth 0). */
   fileBlock: boolean;
@@ -71,7 +71,15 @@ export interface PreparedLayout {
   geometry: Map<Block, BoxGeometry>;
 }
 
+/** The block's content takes more than one line. */
 const isMultiLine = (block: Block) => block.start.line !== block.end.line;
+
+/**
+ * The block opens and closes on different lines, as in `call(` / `  a, b);` or an `if` body of one
+ * statement: such a block gets a box even when its content fits on one line. Indentation blocks open at
+ * the line they are under.
+ */
+const spansLines = (block: Block) => (block.opener ?? block.start).line !== (block.closerEnd ?? block.end).line;
 
 export function prepareLayout(
   lines: string[],
@@ -81,7 +89,7 @@ export function prepareLayout(
 ): PreparedLayout {
   const nestedLevels = new Map<Block, number>();
   // The focused block is left out here so moving the cursor never shifts other boxes.
-  const isCounted = (block: Block) => block.depth <= settings.maxDepth && (isMultiLine(block) || settings.singleLineBlocks);
+  const isCounted = (block: Block) => block.depth <= settings.maxDepth && (spansLines(block) || settings.singleLineBlocks);
   const count = (block: Block): number => {
     let levels = 0;
     if (block.depth < settings.maxDepth) {
@@ -187,7 +195,7 @@ export function layoutWindow(layout: PreparedLayout, fromLine: number, toLine: n
   const isDrawn = (block: Block) =>
     (block.depth > 0 || settings.fileBlock) &&
     block.depth <= settings.maxDepth &&
-    (isMultiLine(block) || settings.singleLineBlocks);
+    (spansLines(block) || settings.singleLineBlocks);
 
   const visit = (block: Block) => {
     if (isDrawn(block)) {

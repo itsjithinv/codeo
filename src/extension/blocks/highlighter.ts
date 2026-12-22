@@ -10,7 +10,7 @@
 import * as vscode from 'vscode';
 import { Block, focusedBlock, sameRegion } from './finder';
 import { PreparedLayout, Piece, focusPieces, layoutWindow } from './layout/layout';
-import { MaskSource, maskReplacements } from './masked-text';
+import { MaskSource, maskLensLines, maskReplacements } from './masked-text';
 import { DocumentBlocks } from './document-blocks';
 import { offerRecommendedSettings } from './recommended-settings';
 import { DecorationPool } from './render/decoration-pool';
@@ -65,7 +65,12 @@ export class BlockHighlighter implements vscode.Disposable {
         this.documents.reset();
         this.redraw(undefined, true);
       }),
-      vscode.window.onDidChangeVisibleTextEditors(() => this.redraw()),
+      // The theme is checked again here too: a theme set in workspace settings can load after this starts,
+      // without an event when it is of the same kind (light or dark) as the one before.
+      vscode.window.onDidChangeVisibleTextEditors(() => {
+        this.updateVariant();
+        this.redraw();
+      }),
       vscode.window.onDidChangeActiveColorTheme(() => this.updateVariant()),
       vscode.window.onDidChangeTextEditorSelection(e => this.onMove(e.textEditor)),
       vscode.window.onDidChangeTextEditorVisibleRanges(e => this.onMove(e.textEditor)),
@@ -109,7 +114,7 @@ export class BlockHighlighter implements vscode.Disposable {
     } else if (e.affectsConfiguration('workbench.colorTheme') || e.affectsConfiguration('workbench.preferredDarkColorTheme') ||
       e.affectsConfiguration('workbench.preferredLightColorTheme') || e.affectsConfiguration('workbench.autoDetectColorScheme')) {
       this.updateVariant();
-    } else if (e.affectsConfiguration('editor.letterSpacing')) {
+    } else if (e.affectsConfiguration('editor.letterSpacing') || e.affectsConfiguration('editor.codeLens')) {
       this.redraw(undefined, true);
     }
   }
@@ -207,14 +212,15 @@ export class BlockHighlighter implements vscode.Disposable {
       settings: this.settings,
       variant: this.variant!,
     };
-    const styleKey = `${style.variant} ${style.letterSpacing}`;
+    const lensLines = maskLensLines(this.masks, editor.document);
+    const styleKey = `${style.variant} ${style.letterSpacing} ${[...lensLines].join(',')}`;
 
     // A cursor move inside the laid-out lines keeps the boxes; only the focus layer is laid out again.
     let view = this.views.get(editor);
     if (!view || view.layout !== layout || view.styleKey !== styleKey || first < view.fromLine || last > view.toLine) {
       const fromLine = Math.max(0, first - LINE_MARGIN);
       const toLine = last + LINE_MARGIN;
-      view = { fromLine, toLine, focused, layout, styleKey, boxes: rangesByCss(layoutWindow(layout, fromLine, toLine), style) };
+      view = { fromLine, toLine, focused, layout, styleKey, boxes: rangesByCss(layoutWindow(layout, fromLine, toLine), style, lensLines) };
     }
     view.focused = focused;
     this.views.set(editor, view);
@@ -222,7 +228,7 @@ export class BlockHighlighter implements vscode.Disposable {
     for (const [key, ranges] of view.boxes) {
       wanted.set(key, ranges);
     }
-    for (const [key, ranges] of rangesByCss(focusPieces(layout, focused, view.fromLine, view.toLine), style)) {
+    for (const [key, ranges] of rangesByCss(focusPieces(layout, focused, view.fromLine, view.toLine), style, lensLines)) {
       wanted.set(key, [...(wanted.get(key) ?? []), ...ranges]);
     }
     return wanted;
@@ -236,11 +242,11 @@ export class BlockHighlighter implements vscode.Disposable {
   }
 }
 
-/** Pieces grouped by their CSS, each as a range at the start of its line. */
-function rangesByCss(pieces: Piece[], style: PieceStyle): Map<string, vscode.Range[]> {
+/** Pieces grouped by their CSS, each as a range at the start of its line. Lines in lensLines have links above. */
+function rangesByCss(pieces: Piece[], style: PieceStyle, lensLines: ReadonlySet<number>): Map<string, vscode.Range[]> {
   const byCss = new Map<string, vscode.Range[]>();
   for (const piece of pieces) {
-    const key = pieceCss(piece, style);
+    const key = pieceCss(piece, style, lensLines.has(piece.line));
     const ranges = byCss.get(key) ?? [];
     ranges.push(new vscode.Range(piece.line, 0, piece.line, 0));
     byCss.set(key, ranges);
