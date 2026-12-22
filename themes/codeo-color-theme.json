@@ -259,7 +259,21 @@
     "chat.requestBackground": "#0b2942",
     "chat.requestBorder": "#122d42",
     "inlineChat.background": "#021320",
-    "inlineChat.border": "#5f7e97"
+    "inlineChat.border": "#5f7e97",
+    "codeo.blocks.depth0Background": "#051a2b",
+    "codeo.blocks.depth1Background": "#091e2f",
+    "codeo.blocks.depth2Background": "#112536",
+    "codeo.blocks.depth3Background": "#15293a",
+    "codeo.blocks.depth4Background": "#15293a",
+    "codeo.blocks.depth5Background": "#15293a",
+    "codeo.blocks.depth6Background": "#15293a",
+    "codeo.blocks.depth7Background": "#15293a",
+    "codeo.blocks.depth8Background": "#15293a",
+    "codeo.blocks.depth9Background": "#15293a",
+    "codeo.blocks.depth10Background": "#15293a",
+    "codeo.blocks.border": "#263a4b",
+    "codeo.blocks.focusBorder": "#82AAFF",
+    "codeo.blocks.focusBackground": "#82aaff1a"
   },
   "tokenColors": [
     {

@@ -1,38 +1,58 @@
 {
   "name": "codeo",
-  "displayName": "Codeo Theme",
-  "description": "Codeo is a dynamic and visually stunning Visual Studio Code theme designed to improve focus and productivity. Codeo's clean design, rich color palette, and intuitive contrast provide a seamless coding experience for developers of all skill levels.",
+  "displayName": "Codeo Theme: Hide Secrets & Highlight Code Blocks",
+  "description": "Dark, light and OLED black theme for VS Code and Cursor. Hides .env values, passwords and API keys while you share your screen, highlights nested code blocks, and colors TODO, FIXME and NOTE comments.",
   "version": "1.5.1",
   "publisher": "JithinVijayan",
   "license": "MIT",
+  "homepage": "https://jithin.dev/codeo-vscode-theme",
+  "bugs": {
+    "url": "https://github.com/itsjithinv/codeo/issues"
+  },
   "repository": {
     "type": "git",
     "url": "https://github.com/itsjithinv/codeo"
   },
   "keywords": [
-    "Theme",
-    "Dark Theme",
-    "Light Theme",
-    "OLED",
-    "Black Theme",
-    "Codeo",
-    "Codeo Light",
-    "Accessible Theme",
+    "theme",
+    "dark theme",
+    "light theme",
+    "oled",
+    "black theme",
+    "midnight",
+    "codeo",
+    "hide secrets",
+    "secret masking",
     "dotenv",
     "env",
-    "secrets",
-    "presentation",
-    "TODO",
     "api keys",
-    "screen sharing"
+    "passwords",
+    "screen sharing",
+    "presentation mode",
+    "streamer mode",
+    "block highlighting",
+    "code blocks",
+    "bracket highlighting",
+    "scope highlighting",
+    "nested blocks",
+    "tree-sitter",
+    "todo",
+    "fixme",
+    "comment tags",
+    "todo highlight",
+    "cursor",
+    "italic",
+    "accessible theme",
+    "productivity"
   ],
   "scripts": {
-    "build": "ts-node src/build-theme.ts && ts-node src/build-grammars.ts && npm run bundle",
-    "bundle": "esbuild src/extension/extension.ts --bundle --external:vscode --format=cjs --platform=node --target=es2020 --minify --outfile=dist/extension.js && esbuild src/extension/extension.ts --bundle --external:vscode --format=cjs --platform=browser --target=es2020 --minify --outfile=dist/web/extension.js",
+    "build": "ts-node src/build-theme.ts && ts-node src/build-grammars.ts && ts-node src/build-parsers.ts && npm run bundle",
+    "bundle": "ts-node src/build-bundle.ts",
     "vscode:prepublish": "npm run build",
     "package": "vsce package",
     "release": "vsce publish",
-    "web": "npm run build && vscode-test-web --extensionDevelopmentPath=. ."
+    "web": "npm run build && vscode-test-web --extensionDevelopmentPath=. .",
+    "test": "node --require ts-node/register --test 'src/**/*.test.ts'"
   },
   "galleryBanner": {
     "color": "#1E2A39",
@@ -43,14 +63,14 @@
   },
   "categories": [
     "Themes",
+    "Visualization",
     "Other"
   ],
   "icon": "codeo-dark.png",
   "main": "./dist/extension.js",
   "browser": "./dist/web/extension.js",
   "activationEvents": [
-    "onLanguage:dotenv",
-    "onStartupFinished"
+    "*"
   ],
   "extensionKind": [
     "ui",
@@ -138,6 +158,11 @@
       {
         "command": "codeo.envMask.toggleValue",
         "title": "Toggle Secret",
+        "category": "Codeo"
+      },
+      {
+        "command": "codeo.blocks.toggle",
+        "title": "Toggle Block Highlighting",
         "category": "Codeo"
       }
     ],
@@ -499,12 +524,404 @@
           },
           "codeo.lightColors.lineHighlight": {
             "type": "string",
-            "default": "#F0F0F0",
+            "default": "#0000000b",
             "format": "color-hex",
             "order": 8,
             "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
             "patternErrorMessage": "Use a hex color such as #ff5874.",
             "markdownDescription": "Current line highlight in Codeo Light and Codeo Light (No Italics). Reset the setting to go back to the theme color."
+          }
+        }
+      },
+      {
+        "title": "Block Highlighting",
+        "order": 6,
+        "properties": {
+          "codeo.blocks.enabled": {
+            "type": "boolean",
+            "default": true,
+            "markdownDescription": "Draw a box behind each nested block of code, shaded by depth in the colors of the Codeo theme in use. Shows only with **Codeo**, **Codeo Light** and **Codeo Midnight**. When off, none of its code runs. Toggle it with **Codeo: Toggle Block Highlighting**.",
+            "order": 1
+          },
+          "codeo.blocks.style": {
+            "type": "string",
+            "enum": [
+              "nested",
+              "focus"
+            ],
+            "default": "nested",
+            "enumDescriptions": [
+              "Every block gets a box, shaded by depth; the block the cursor is in is outlined.",
+              "Only the block the cursor is in gets a box."
+            ],
+            "markdownDescription": "How blocks are drawn: `nested` boxes every block, `focus` only the block the cursor is in.",
+            "order": 2
+          },
+          "codeo.blocks.parser": {
+            "type": "string",
+            "enum": [
+              "treeSitter",
+              "scanner"
+            ],
+            "default": "treeSitter",
+            "enumDescriptions": [
+              "A full parser (tree-sitter) for JavaScript, TypeScript, Python, Go, Java, Rust, C++, C#, PHP, Ruby, shell scripts, CSS and PowerShell; the scanner for other languages.",
+              "Codeo's light scanner for every language."
+            ],
+            "markdownDescription": "How blocks are found. `treeSitter` parses JavaScript, TypeScript, Python, Go, Java, Rust, C++, C#, PHP, Ruby, shell scripts, CSS and PowerShell with a full parser, which never mistakes a regular expression or a generic for a block, and also finds blocks closed by keywords such as Ruby's `end`. Other languages use the scanner. `scanner` uses the scanner everywhere.",
+            "order": 3
+          },
+          "codeo.blocks.maxDepth": {
+            "type": "integer",
+            "default": 10,
+            "minimum": -1,
+            "maximum": 50,
+            "markdownDescription": "The deepest block that gets a box. `0` draws only the box around the whole file (with `#codeo.blocks.fileBlock#` on); `-1` draws none.",
+            "order": 4
+          },
+          "codeo.blocks.fileBlock": {
+            "type": "boolean",
+            "default": false,
+            "markdownDescription": "Also draw a box around the whole file, in `depth0` from the colors below.",
+            "order": 5
+          },
+          "codeo.blocks.highlightFocused": {
+            "type": "boolean",
+            "default": true,
+            "markdownDescription": "In the `nested` style, outline the block the cursor is in with `focusBorder` and tint it with `focusBackground`, from the colors below. The boxes inside it stay drawn.",
+            "order": 6
+          },
+          "codeo.blocks.singleLineBlocks": {
+            "type": "boolean",
+            "default": false,
+            "markdownDescription": "Also draw blocks that open and close on the same line, such as the arguments of `call(a, b)`. Blocks whose brackets are on different lines are always drawn, even when their content fits on one line. The block the cursor is in is drawn either way.",
+            "order": 7
+          },
+          "codeo.blocks.backgrounds": {
+            "type": "boolean",
+            "default": true,
+            "markdownDescription": "Fill the boxes. Turn off to draw borders only.",
+            "order": 8
+          },
+          "codeo.blocks.borderWidth": {
+            "type": "integer",
+            "default": 1,
+            "minimum": 0,
+            "maximum": 4,
+            "markdownDescription": "Border width of the boxes, in pixels. `0` hides the borders.",
+            "order": 9
+          },
+          "codeo.blocks.focusBorderWidth": {
+            "type": "integer",
+            "default": 2,
+            "minimum": 0,
+            "maximum": 4,
+            "markdownDescription": "Border width of the box around the block the cursor is in, in pixels.",
+            "order": 10
+          },
+          "codeo.blocks.borderRadius": {
+            "type": "integer",
+            "default": 4,
+            "minimum": 0,
+            "maximum": 12,
+            "markdownDescription": "Corner radius of the boxes, in pixels.",
+            "order": 11
+          },
+          "codeo.blocks.curlyBrackets": {
+            "type": "boolean",
+            "default": true,
+            "markdownDescription": "Treat the content of `{ }` as a block.",
+            "order": 12
+          },
+          "codeo.blocks.roundBrackets": {
+            "type": "boolean",
+            "default": true,
+            "markdownDescription": "Treat the content of `( )` as a block.",
+            "order": 13
+          },
+          "codeo.blocks.squareBrackets": {
+            "type": "boolean",
+            "default": true,
+            "markdownDescription": "Treat the content of `[ ]` as a block.",
+            "order": 14
+          },
+          "codeo.blocks.tags": {
+            "type": "boolean",
+            "default": true,
+            "markdownDescription": "Treat the content of HTML, XML and JSX elements as a block.",
+            "order": 15
+          },
+          "codeo.blocks.indentation": {
+            "type": "boolean",
+            "default": true,
+            "markdownDescription": "In Python, YAML and CoffeeScript, treat the lines indented under a line as a block.",
+            "order": 16
+          },
+          "codeo.blocks.excludedLanguages": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "default": [
+              "plaintext",
+              "markdown",
+              "log",
+              "diff",
+              "git-commit",
+              "git-rebase",
+              "csv",
+              "tsv"
+            ],
+            "markdownDescription": "Language IDs that never get boxes, such as `plaintext` or `markdown`.",
+            "order": 17
+          },
+          "codeo.blocks.maxFileSize": {
+            "type": "integer",
+            "default": 1024,
+            "minimum": 0,
+            "maximum": 20480,
+            "markdownDescription": "Files larger than this many KB get no boxes, so typing in them stays fast. Finding the blocks of a 1 MB file takes about 30 ms.",
+            "order": 18
+          },
+          "codeo.blocks.colors.codeo": {
+            "type": "object",
+            "properties": {
+              "depth0": {
+                "type": "string",
+                "description": "Box around the whole file."
+              },
+              "depth1": {
+                "type": "string",
+                "description": "Blocks at depth 1."
+              },
+              "depth2": {
+                "type": "string",
+                "description": "Blocks at depth 2."
+              },
+              "depth3": {
+                "type": "string",
+                "description": "Blocks at depth 3."
+              },
+              "depth4": {
+                "type": "string",
+                "description": "Blocks at depth 4."
+              },
+              "depth5": {
+                "type": "string",
+                "description": "Blocks at depth 5."
+              },
+              "depth6": {
+                "type": "string",
+                "description": "Blocks at depth 6."
+              },
+              "depth7": {
+                "type": "string",
+                "description": "Blocks at depth 7."
+              },
+              "depth8": {
+                "type": "string",
+                "description": "Blocks at depth 8."
+              },
+              "depth9": {
+                "type": "string",
+                "description": "Blocks at depth 9."
+              },
+              "depth10": {
+                "type": "string",
+                "description": "Blocks at depth 10. Deeper blocks start again from depth 1."
+              },
+              "border": {
+                "type": "string",
+                "description": "Border of the boxes."
+              },
+              "focusBorder": {
+                "type": "string",
+                "description": "Border of the block the cursor is in."
+              },
+              "focusBackground": {
+                "type": "string",
+                "description": "Tint laid over the block the cursor is in, under the boxes inside it. Translucent colors keep the box's own depth color showing."
+              }
+            },
+            "additionalProperties": false,
+            "default": {
+              "depth0": "#051a2b",
+              "depth1": "#091e2f",
+              "depth2": "#112536",
+              "depth3": "#15293a",
+              "depth4": "#15293a",
+              "depth5": "#15293a",
+              "depth6": "#15293a",
+              "depth7": "#15293a",
+              "depth8": "#15293a",
+              "depth9": "#15293a",
+              "depth10": "#15293a",
+              "border": "#263a4b",
+              "focusBorder": "#82AAFF",
+              "focusBackground": "#82aaff1a"
+            },
+            "markdownDescription": "Block colors in **Codeo** (and its No Italics version). Any CSS color, such as `#1d3b53`, `rgba(108, 192, 255, 0.2)` or a `linear-gradient(...)`. Colors left at their default follow the theme.",
+            "order": 19
+          },
+          "codeo.blocks.colors.midnight": {
+            "type": "object",
+            "properties": {
+              "depth0": {
+                "type": "string",
+                "description": "Box around the whole file."
+              },
+              "depth1": {
+                "type": "string",
+                "description": "Blocks at depth 1."
+              },
+              "depth2": {
+                "type": "string",
+                "description": "Blocks at depth 2."
+              },
+              "depth3": {
+                "type": "string",
+                "description": "Blocks at depth 3."
+              },
+              "depth4": {
+                "type": "string",
+                "description": "Blocks at depth 4."
+              },
+              "depth5": {
+                "type": "string",
+                "description": "Blocks at depth 5."
+              },
+              "depth6": {
+                "type": "string",
+                "description": "Blocks at depth 6."
+              },
+              "depth7": {
+                "type": "string",
+                "description": "Blocks at depth 7."
+              },
+              "depth8": {
+                "type": "string",
+                "description": "Blocks at depth 8."
+              },
+              "depth9": {
+                "type": "string",
+                "description": "Blocks at depth 9."
+              },
+              "depth10": {
+                "type": "string",
+                "description": "Blocks at depth 10. Deeper blocks start again from depth 1."
+              },
+              "border": {
+                "type": "string",
+                "description": "Border of the boxes."
+              },
+              "focusBorder": {
+                "type": "string",
+                "description": "Border of the block the cursor is in."
+              },
+              "focusBackground": {
+                "type": "string",
+                "description": "Tint laid over the block the cursor is in, under the boxes inside it. Translucent colors keep the box's own depth color showing."
+              }
+            },
+            "additionalProperties": false,
+            "default": {
+              "depth0": "#050606",
+              "depth1": "#0a0b0d",
+              "depth2": "#141719",
+              "depth3": "#171a1c",
+              "depth4": "#171a1c",
+              "depth5": "#171a1c",
+              "depth6": "#171a1c",
+              "depth7": "#171a1c",
+              "depth8": "#171a1c",
+              "depth9": "#171a1c",
+              "depth10": "#171a1c",
+              "border": "#282d32",
+              "focusBorder": "#82AAFF",
+              "focusBackground": "#82aaff1f"
+            },
+            "markdownDescription": "Block colors in **Codeo Midnight** (and its No Italics version). Any CSS color, such as `#1d3b53`, `rgba(108, 192, 255, 0.2)` or a `linear-gradient(...)`. Colors left at their default follow the theme.",
+            "order": 20
+          },
+          "codeo.blocks.colors.light": {
+            "type": "object",
+            "properties": {
+              "depth0": {
+                "type": "string",
+                "description": "Box around the whole file."
+              },
+              "depth1": {
+                "type": "string",
+                "description": "Blocks at depth 1."
+              },
+              "depth2": {
+                "type": "string",
+                "description": "Blocks at depth 2."
+              },
+              "depth3": {
+                "type": "string",
+                "description": "Blocks at depth 3."
+              },
+              "depth4": {
+                "type": "string",
+                "description": "Blocks at depth 4."
+              },
+              "depth5": {
+                "type": "string",
+                "description": "Blocks at depth 5."
+              },
+              "depth6": {
+                "type": "string",
+                "description": "Blocks at depth 6."
+              },
+              "depth7": {
+                "type": "string",
+                "description": "Blocks at depth 7."
+              },
+              "depth8": {
+                "type": "string",
+                "description": "Blocks at depth 8."
+              },
+              "depth9": {
+                "type": "string",
+                "description": "Blocks at depth 9."
+              },
+              "depth10": {
+                "type": "string",
+                "description": "Blocks at depth 10. Deeper blocks start again from depth 1."
+              },
+              "border": {
+                "type": "string",
+                "description": "Border of the boxes."
+              },
+              "focusBorder": {
+                "type": "string",
+                "description": "Border of the block the cursor is in."
+              },
+              "focusBackground": {
+                "type": "string",
+                "description": "Tint laid over the block the cursor is in, under the boxes inside it. Translucent colors keep the box's own depth color showing."
+              }
+            },
+            "additionalProperties": false,
+            "default": {
+              "depth0": "#f8f8f8",
+              "depth1": "#f5f5f5",
+              "depth2": "#eeeef0",
+              "depth3": "#ebebed",
+              "depth4": "#ebebed",
+              "depth5": "#ebebed",
+              "depth6": "#ebebed",
+              "depth7": "#ebebed",
+              "depth8": "#ebebed",
+              "depth9": "#ebebed",
+              "depth10": "#ebebed",
+              "border": "#d5d5da",
+              "focusBorder": "#4876d6",
+              "focusBackground": "#4876d614"
+            },
+            "markdownDescription": "Block colors in **Codeo Light** (and its No Italics version). Any CSS color, such as `#1d3b53`, `rgba(108, 192, 255, 0.2)` or a `linear-gradient(...)`. Colors left at their default follow the theme.",
+            "order": 21
           }
         }
       }
@@ -718,6 +1135,148 @@
           "source.kotlin"
         ]
       }
+    ],
+    "colors": [
+      {
+        "id": "codeo.blocks.depth0Background",
+        "description": "Block highlighting: background of the box around the whole file.",
+        "defaults": {
+          "dark": "#051a2b",
+          "light": "#f8f8f8",
+          "highContrast": "#000000",
+          "highContrastLight": "#ffffff"
+        }
+      },
+      {
+        "id": "codeo.blocks.depth1Background",
+        "description": "Block highlighting: background of blocks at depth 1.",
+        "defaults": {
+          "dark": "#091e2f",
+          "light": "#f5f5f5",
+          "highContrast": "#000000",
+          "highContrastLight": "#ffffff"
+        }
+      },
+      {
+        "id": "codeo.blocks.depth2Background",
+        "description": "Block highlighting: background of blocks at depth 2.",
+        "defaults": {
+          "dark": "#112536",
+          "light": "#eeeef0",
+          "highContrast": "#000000",
+          "highContrastLight": "#ffffff"
+        }
+      },
+      {
+        "id": "codeo.blocks.depth3Background",
+        "description": "Block highlighting: background of blocks at depth 3.",
+        "defaults": {
+          "dark": "#15293a",
+          "light": "#ebebed",
+          "highContrast": "#000000",
+          "highContrastLight": "#ffffff"
+        }
+      },
+      {
+        "id": "codeo.blocks.depth4Background",
+        "description": "Block highlighting: background of blocks at depth 4.",
+        "defaults": {
+          "dark": "#15293a",
+          "light": "#ebebed",
+          "highContrast": "#000000",
+          "highContrastLight": "#ffffff"
+        }
+      },
+      {
+        "id": "codeo.blocks.depth5Background",
+        "description": "Block highlighting: background of blocks at depth 5.",
+        "defaults": {
+          "dark": "#15293a",
+          "light": "#ebebed",
+          "highContrast": "#000000",
+          "highContrastLight": "#ffffff"
+        }
+      },
+      {
+        "id": "codeo.blocks.depth6Background",
+        "description": "Block highlighting: background of blocks at depth 6.",
+        "defaults": {
+          "dark": "#15293a",
+          "light": "#ebebed",
+          "highContrast": "#000000",
+          "highContrastLight": "#ffffff"
+        }
+      },
+      {
+        "id": "codeo.blocks.depth7Background",
+        "description": "Block highlighting: background of blocks at depth 7.",
+        "defaults": {
+          "dark": "#15293a",
+          "light": "#ebebed",
+          "highContrast": "#000000",
+          "highContrastLight": "#ffffff"
+        }
+      },
+      {
+        "id": "codeo.blocks.depth8Background",
+        "description": "Block highlighting: background of blocks at depth 8.",
+        "defaults": {
+          "dark": "#15293a",
+          "light": "#ebebed",
+          "highContrast": "#000000",
+          "highContrastLight": "#ffffff"
+        }
+      },
+      {
+        "id": "codeo.blocks.depth9Background",
+        "description": "Block highlighting: background of blocks at depth 9.",
+        "defaults": {
+          "dark": "#15293a",
+          "light": "#ebebed",
+          "highContrast": "#000000",
+          "highContrastLight": "#ffffff"
+        }
+      },
+      {
+        "id": "codeo.blocks.depth10Background",
+        "description": "Block highlighting: background of blocks at depth 10 (depths past 10 start again from depth 1).",
+        "defaults": {
+          "dark": "#15293a",
+          "light": "#ebebed",
+          "highContrast": "#000000",
+          "highContrastLight": "#ffffff"
+        }
+      },
+      {
+        "id": "codeo.blocks.border",
+        "description": "Block highlighting: border of the boxes.",
+        "defaults": {
+          "dark": "#263a4b",
+          "light": "#d5d5da",
+          "highContrast": "#6fc3df",
+          "highContrastLight": "#0f4a85"
+        }
+      },
+      {
+        "id": "codeo.blocks.focusBorder",
+        "description": "Block highlighting: border of the box around the block the cursor is in.",
+        "defaults": {
+          "dark": "#82AAFF",
+          "light": "#4876d6",
+          "highContrast": "#f38518",
+          "highContrastLight": "#0f4a85"
+        }
+      },
+      {
+        "id": "codeo.blocks.focusBackground",
+        "description": "Block highlighting: tint laid over the block the cursor is in, under the boxes inside it.",
+        "defaults": {
+          "dark": "#82aaff1a",
+          "light": "#4876d614",
+          "highContrast": "#00000000",
+          "highContrastLight": "#00000000"
+        }
+      }
     ]
   },
   "devDependencies": {
@@ -726,6 +1285,7 @@
     "@typescript-eslint/eslint-plugin": "^8.18.2",
     "@typescript-eslint/parser": "^8.18.2",
     "@vscode/test-web": "^0.0.81",
+    "@vscode/tree-sitter-wasm": "0.3.1",
     "@vscode/vsce": "^4.1.1",
     "esbuild": "^0.25.12",
     "eslint": "^9.17.0",

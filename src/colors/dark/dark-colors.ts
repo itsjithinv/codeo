@@ -1,3 +1,4 @@
+import { blockColors } from '../block-colors';
 import type { Color } from '../palette';
 
 export const DarkColors = {
@@ -571,4 +572,15 @@ export const DarkColors = {
   peekViewEditorGutterBackground: null,
   terminalBackground: null,
   terminalForeground: null,
+
+  // Block highlighting: slate boxes stepping up with depth; the accent only for the focused block.
+  ...blockColors({
+    background: '#011627',
+    hue: '#8696a7',
+    step: 0.06,
+    cap: 0.15,
+    border: 0.28,
+    accent: '#82AAFF',
+    focusTint: 0.1,
+  }),
 } satisfies Record<string, Color>;

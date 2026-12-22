@@ -48,6 +48,9 @@ export class EnvMask implements vscode.CodeLensProvider, vscode.HoverProvider, v
   private readonly revealed = new Map<string, Set<string>>();
   private readonly lensesChanged = new vscode.EventEmitter<void>();
   readonly onDidChangeCodeLenses = this.lensesChanged.event;
+  private readonly masksChanged = new vscode.EventEmitter<void>();
+  /** Fires after the masks are redrawn, so block highlighting can measure lines as shown. */
+  readonly onDidChangeMasks = this.masksChanged.event;
   private readonly statusItem = vscode.window.createStatusBarItem(vscode.StatusBarAlignment.Right, 1000);
   private readonly disposables: vscode.Disposable[] = [];
   private refreshTimer: ReturnType<typeof setTimeout> | undefined;
@@ -61,6 +64,7 @@ export class EnvMask implements vscode.CodeLensProvider, vscode.HoverProvider, v
 
     this.disposables.push(
       this.lensesChanged,
+      this.masksChanged,
       this.statusItem,
       vscode.languages.registerCodeLensProvider({ pattern: '**/*' }, this),
       vscode.languages.registerHoverProvider({ pattern: '**/*' }, this),
@@ -169,6 +173,20 @@ export class EnvMask implements vscode.CodeLensProvider, vscode.HoverProvider, v
       .sort((a, b) => a.line - b.line || a.start - b.start);
   }
 
+  /** The text drawn in place of each masked value. */
+  get maskText(): string {
+    return this.settings.maskText;
+  }
+
+  /** The spans of the document masked right now: every secret except those revealed. */
+  maskedSpans(document: vscode.TextDocument): EnvValueSegment[] {
+    if (!this.hasSecrets(document)) {
+      return [];
+    }
+    const revealed = this.revealedKeys(document);
+    return this.values(document).filter(segment => !revealed.has(segment.key));
+  }
+
   /** Whether the document has anything Codeo masks. */
   hasSecrets(document: vscode.TextDocument): boolean {
     return this.isEnvDocument(document) || this.values(document).length > 0;
@@ -194,12 +212,12 @@ export class EnvMask implements vscode.CodeLensProvider, vscode.HoverProvider, v
         editor.setDecorations(this.decoration, []);
         continue;
       }
-      const revealed = this.revealedKeys(editor.document);
-      const ranges = this.values(editor.document)
-        .filter(segment => !revealed.has(segment.key))
-        .map(segment => new vscode.Range(segment.line, segment.start, segment.line, segment.end));
+      const ranges = this.maskedSpans(editor.document).map(
+        segment => new vscode.Range(segment.line, segment.start, segment.line, segment.end),
+      );
       editor.setDecorations(this.decoration, ranges);
     }
+    this.masksChanged.fire();
     this.statusItem[this.settings.presentationMode ? 'show' : 'hide']();
     this.updateContext();
   }
@@ -284,6 +302,14 @@ export class EnvMask implements vscode.CodeLensProvider, vscode.HoverProvider, v
       );
     }
     return lenses;
+  }
+
+  /**
+   * The lines with a Show, Hide or file-wide link above them. VS Code makes room for the links between
+   * lines, and block highlighting stretches its boxes over that room.
+   */
+  lensLines(document: vscode.TextDocument): number[] {
+    return [...new Set(this.provideCodeLenses(document).map(lens => lens.range.start.line))];
   }
 
   /** A hover on a value with a link to show or hide it, for when CodeLens is turned off. */

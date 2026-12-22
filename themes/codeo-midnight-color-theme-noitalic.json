@@ -60,7 +60,7 @@
     "editor.findMatchBackground": "#5f7e9779",
     "editor.findMatchHighlightBackground": "#1085bb5d",
     "editor.hoverHighlightBackground": "#7e57c25a",
-    "editor.lineHighlightBackground": "#0a1016",
+    "editor.lineHighlightBackground": "#64a0dc1a",
     "editor.rangeHighlightBackground": "#7e57c25a",
     "editorRuler.foreground": "#5e81ce52",
     "editorCodeLens.foreground": "#5e82ce",
@@ -259,7 +259,21 @@
     "chat.requestBackground": "#0b1219",
     "chat.requestBorder": "#15212c",
     "inlineChat.background": "#070b10",
-    "inlineChat.border": "#5f7e97"
+    "inlineChat.border": "#5f7e97",
+    "codeo.blocks.depth0Background": "#050606",
+    "codeo.blocks.depth1Background": "#0a0b0d",
+    "codeo.blocks.depth2Background": "#141719",
+    "codeo.blocks.depth3Background": "#171a1c",
+    "codeo.blocks.depth4Background": "#171a1c",
+    "codeo.blocks.depth5Background": "#171a1c",
+    "codeo.blocks.depth6Background": "#171a1c",
+    "codeo.blocks.depth7Background": "#171a1c",
+    "codeo.blocks.depth8Background": "#171a1c",
+    "codeo.blocks.depth9Background": "#171a1c",
+    "codeo.blocks.depth10Background": "#171a1c",
+    "codeo.blocks.border": "#282d32",
+    "codeo.blocks.focusBorder": "#82AAFF",
+    "codeo.blocks.focusBackground": "#82aaff1f"
   },
   "tokenColors": [
     {

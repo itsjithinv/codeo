@@ -1,3 +1,4 @@
+import { blockColors } from '../block-colors';
 import type { Palette } from '../palette';
 
 // Light variant. Values come from the light theme as shipped before the
@@ -89,7 +90,8 @@ export const LightColors: Palette = {
   editorFindMatchBackground: '#93A1A16c',
   editorFindMatchHighlightBackground: '#93a1a16c',
   editorHoverHighlightBackground: '#339cec33',
-  editorLineHighlightBackground: '#F0F0F0',
+  // Translucent, so block highlighting boxes show through it; on the editor background it is #F0F0F0.
+  editorLineHighlightBackground: '#0000000b',
   editorRangeHighlightBackground: '#7497a633',
   editorIndentGuideBackground: '#d9d9d9',
   editorRulerForeground: '#d9d9d9',
@@ -574,4 +576,15 @@ export const LightColors: Palette = {
   peekViewEditorGutterBackground: '#F6F6F6',
   terminalBackground: '#F6F6F6',
   terminalForeground: '#403f53',
+
+  // Block highlighting: grey boxes stepping down from white; the accent only for the focused block.
+  ...blockColors({
+    background: '#FBFBFB',
+    hue: '#7d7d8c',
+    step: 0.05,
+    cap: 0.13,
+    border: 0.3,
+    accent: '#4876d6',
+    focusTint: 0.08,
+  }),
 };

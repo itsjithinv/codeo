@@ -4,6 +4,7 @@ import { LightColors } from './colors/light/light-colors';
 import { MidnightColors } from './colors/midnight/midnight-colors';
 import { GeneralConfig } from './configs/general.config';
 import { ActivityBarConfig } from './configs/activity-bar.config';
+import { BlocksConfig } from './configs/blocks.config';
 import { BreadCrumbConfig } from './configs/breadcrumb.config';
 import { EditorConfig } from './configs/editor.config';
 import { GitConfig } from './configs/git.config';
@@ -94,6 +95,7 @@ function buildTheme({ theme, type, name, outFile, fontStyleOverride }: {
     new TerminalConfig(theme),
     new TitleBarConfig(theme),
     new WorkbenchConfig(theme),
+    new BlocksConfig(theme),
   ];
 
   // Token color configs
