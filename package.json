@@ -436,7 +436,7 @@
         "properties": {
           "codeo.lightColors.fixmeTag": {
             "type": "string",
-            "default": "#d3423e",
+            "default": "#ca322e",
             "format": "color-hex",
             "order": 1,
             "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
@@ -445,7 +445,7 @@
           },
           "codeo.lightColors.todoTag": {
             "type": "string",
-            "default": "#a06200",
+            "default": "#9a5e00",
             "format": "color-hex",
             "order": 2,
             "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
@@ -454,7 +454,7 @@
           },
           "codeo.lightColors.noteTag": {
             "type": "string",
-            "default": "#4876d6",
+            "default": "#3467d2",
             "format": "color-hex",
             "order": 3,
             "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
@@ -472,7 +472,7 @@
           },
           "codeo.lightColors.false": {
             "type": "string",
-            "default": "#bc5454",
+            "default": "#b74848",
             "format": "color-hex",
             "order": 5,
             "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
@@ -481,7 +481,7 @@
           },
           "codeo.lightColors.cursor": {
             "type": "string",
-            "default": "#90A7B2",
+            "default": "#56707c",
             "format": "color-hex",
             "order": 6,
             "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
@@ -694,6 +694,26 @@
       {
         "scopeName": "codeo.kotlin-booleans.injection",
         "path": "./syntaxes/kotlin-booleans.injection.json",
+        "injectTo": [
+          "source.kotlin"
+        ]
+      },
+      {
+        "scopeName": "codeo.decorators.injection",
+        "path": "./syntaxes/decorators.injection.json",
+        "injectTo": [
+          "source.ts",
+          "source.tsx",
+          "source.js",
+          "source.js.jsx",
+          "source.vue",
+          "text.html.vue",
+          "source.svelte"
+        ]
+      },
+      {
+        "scopeName": "codeo.kotlin-annotations.injection",
+        "path": "./syntaxes/kotlin-annotations.injection.json",
         "injectTo": [
           "source.kotlin"
         ]

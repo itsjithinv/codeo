@@ -66,10 +66,11 @@ export class TypeScriptTokenColorConfig extends AbstractTokenColorsConfig {
         },
       },
       {
-        name: 'TypeScript[React] Punctuation Decorators',
+        // The name's scope comes from decorators.injection.json.
+        name: 'TypeScript and JavaScript Decorators',
         scope: [
-          'meta.decorator punctuation.decorator.ts',
-          'meta.decorator punctuation.decorator.tsx',
+          'meta.decorator punctuation.decorator',
+          'meta.decorator entity.name.function.decorator.codeo',
         ],
         settings: {
           foreground: this.theme.typescriptPunctuationDecorators,

@@ -81,9 +81,9 @@ Tags inside comments are colored and bold, so they stand out when you scan a fil
 
 | Tag | Dark | Light |
 | --- | --- | --- |
-| `FIXME`, `BUG`, `XXX` | red `#ff5874` | red `#d3423e` |
-| `TODO`, `HACK` | amber `#FFEB95` | amber `#a06200` |
-| `NOTE` | blue `#82b1ff` | blue `#4876d6` |
+| `FIXME`, `BUG`, `XXX` | red `#ff5874` | red `#ca322e` |
+| `TODO`, `HACK` | amber `#FFEB95` | amber `#9a5e00` |
+| `NOTE` | blue `#82b1ff` | blue `#3467d2` |
 
 Only the tag word is colored, and only inside comments, in about 70 languages. This uses VS Code's own syntax highlighting, so no extension code runs while you type. You can change the colors or turn off the bold in [Settings](#settings).
 

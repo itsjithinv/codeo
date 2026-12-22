@@ -12,6 +12,9 @@ export class GeneralConfig extends AbstractBaseConfig {
       errorForeground: this.theme.errorForeground,
       'badge.background': this.theme.badgeBackground,
       'badge.foreground': this.theme.badgeForeground,
+      // VS Code draws this label on the badge background but in the normal text color.
+      'scmGraph.historyItemHoverDefaultLabelForeground':
+        this.theme.badgeForeground,
       'progressBar.background': this.theme.progressBarBackground,
       'debugExceptionWidget.background':
         this.theme.debugExceptionWidgetBackground,

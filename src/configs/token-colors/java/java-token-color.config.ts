@@ -5,10 +5,18 @@ export class JavaTokenColorConfig extends AbstractTokenColorsConfig {
     return [
       {
         // Annotations match TypeScript decorators instead of looking like keywords.
-        name: 'Java Annotations',
-        scope: ['storage.type.annotation.java', 'punctuation.definition.annotation.java'],
+        // The Kotlin scopes come from kotlin-annotations.injection.json. Its grammar also tags the @ of labels
+        // (return@forEach) as an annotation, so only the injection's own .codeo scope is colored here.
+        name: 'Java and Kotlin Annotations',
+        scope: [
+          'storage.type.annotation.java',
+          'punctuation.definition.annotation.java',
+          'entity.name.function.annotation.kotlin',
+          'punctuation.definition.annotation.kotlin.codeo',
+        ],
         settings: {
           foreground: this.theme.javaAnnotation,
+          fontStyle: '',
         },
       },
       {

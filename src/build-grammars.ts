@@ -4,7 +4,8 @@
  * Themes can only color scopes that a language grammar produces. These injections add the scopes Codeo
  * needs where grammars don't provide them:
  *  - code tags (TODO, FIXME, ...) inside comments,
- *  - separate true/false scopes in Kotlin.
+ *  - separate true/false scopes in Kotlin,
+ *  - decorator names in TypeScript and JavaScript, and annotation names in Kotlin.
  */
 import * as fs from 'fs';
 import * as path from 'path';
@@ -123,6 +124,30 @@ const grammars: Grammar[] = [
     patterns: [
       { match: '\\btrue\\b', name: 'constant.language.boolean.true.kotlin' },
       { match: '\\bfalse\\b', name: 'constant.language.boolean.false.kotlin' },
+    ],
+  },
+  {
+    file: 'decorators.injection.json',
+    scopeName: 'codeo.decorators.injection',
+    comment: 'The TypeScript and JavaScript grammars tag the name in @name as a plain variable, exactly like a variable passed to a decorator, so a theme rule cannot tell them apart. This scopes only the name after the @. Names with type arguments stay with the grammar.',
+    injectTo: ['source.ts', 'source.tsx', 'source.js', 'source.js.jsx', 'source.vue', 'text.html.vue', 'source.svelte'],
+    injectionSelector: 'L:meta.decorator -comment -string',
+    patterns: [
+      { match: '(?<=@)[_$[:alpha:]][_$[:alnum:]]*+(?:\\.[_$[:alpha:]][_$[:alnum:]]*+)*+(?!\\s*<)', name: 'entity.name.function.decorator.codeo' },
+    ],
+  },
+  {
+    file: 'kotlin-annotations.injection.json',
+    scopeName: 'codeo.kotlin-annotations.injection',
+    comment: 'The Kotlin grammar ends an annotation right after the @, leaving its name unscoped. This scopes the @, an optional target such as get: or file:, and the name. Labels such as return@forEach are not annotations and are left alone.',
+    injectTo: ['source.kotlin'],
+    injectionSelector: 'L:source.kotlin -comment -string',
+    patterns: [
+      {
+        match: '(?<![[:alnum:]_`@])(@)((?:(?:file|property|field|get|set|receiver|param|setparam|delegate|all):)?[_[:alpha:]][_[:alnum:]]*+(?:\\.[_[:alpha:]][_[:alnum:]]*+)*+)',
+        name: 'meta.annotation.kotlin',
+        captures: captures({ 1: 'punctuation.definition.annotation.kotlin.codeo', 2: 'entity.name.function.annotation.kotlin' }),
+      },
     ],
   },
 ];

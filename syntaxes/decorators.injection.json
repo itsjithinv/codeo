@@ -1,0 +1,11 @@
+{
+  "$comment": "The TypeScript and JavaScript grammars tag the name in @name as a plain variable, exactly like a variable passed to a decorator, so a theme rule cannot tell them apart. This scopes only the name after the @. Names with type arguments stay with the grammar.",
+  "scopeName": "codeo.decorators.injection",
+  "injectionSelector": "L:meta.decorator -comment -string",
+  "patterns": [
+    {
+      "match": "(?<=@)[_$[:alpha:]][_$[:alnum:]]*+(?:\\.[_$[:alpha:]][_$[:alnum:]]*+)*+(?!\\s*<)",
+      "name": "entity.name.function.decorator.codeo"
+    }
+  ]
+}

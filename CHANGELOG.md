@@ -2,6 +2,19 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.5.1] - 2026-12-22
+### Fixed
+- Text and icons in every Codeo theme now meet the accessibility contrast guidelines (4.5:1 for text, 3:1 for icons), apart from parts that are meant to be faint, such as line numbers, rulers, whitespace and disabled items:
+  - Activity bar: inactive icons had only 1.6:1 to 2:1 contrast in every theme, and the active icon now stands out in the dark themes
+  - Codeo and Codeo Midnight: comments, status bar text, side bar titles, inactive tabs and panel titles, the selected file in an unfocused side bar, deleted and git-ignored files, input placeholders, inline suggestions, Peek results, badges, buttons on hover and CodeLens links
+  - Codeo Light: comments, buttons, badges, links, the cursor, warnings, errors, git file colors, input placeholders and inline suggestions
+- Code marked `invalid.broken` was nearly invisible in the dark themes
+- TypeScript and JavaScript decorators are now one color, including those without parentheses such as `@handler` and dotted names such as `@ns.handler`. Before, the name could look like a plain variable
+- Kotlin annotations such as `@Test` and `@get:Rule` are now colored like Java's instead of plain text
+
+### Changed
+- Codeo Light's syntax colors are slightly darker versions of the same hues, so they also stay readable on the current line. The defaults of the matching `codeo.lightColors.*` settings changed with them
+
 ## [1.5.0] - 2026-12-22
 ### Added
 - **Codeo Midnight** and **Codeo Midnight (No Italics)**: Codeo's syntax colors on true black, for OLED screens. The editor, side bar, panels and status bar are pure black, and menus, Quick Open and other floating widgets use near-black surfaces. The `codeo.darkColors.*` and `codeo.italics` settings apply to them too.

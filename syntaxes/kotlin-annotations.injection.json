@@ -1,0 +1,19 @@
+{
+  "$comment": "The Kotlin grammar ends an annotation right after the @, leaving its name unscoped. This scopes the @, an optional target such as get: or file:, and the name. Labels such as return@forEach are not annotations and are left alone.",
+  "scopeName": "codeo.kotlin-annotations.injection",
+  "injectionSelector": "L:source.kotlin -comment -string",
+  "patterns": [
+    {
+      "match": "(?<![[:alnum:]_`@])(@)((?:(?:file|property|field|get|set|receiver|param|setparam|delegate|all):)?[_[:alpha:]][_[:alnum:]]*+(?:\\.[_[:alpha:]][_[:alnum:]]*+)*+)",
+      "name": "meta.annotation.kotlin",
+      "captures": {
+        "1": {
+          "name": "punctuation.definition.annotation.kotlin.codeo"
+        },
+        "2": {
+          "name": "entity.name.function.annotation.kotlin"
+        }
+      }
+    }
+  ]
+}
