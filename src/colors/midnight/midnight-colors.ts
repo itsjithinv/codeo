@@ -1,3 +1,4 @@
+import { blockColors } from '../block-colors';
 import { DarkColors } from '../dark/dark-colors';
 import type { Color, Palette } from '../palette';
 
@@ -36,10 +37,21 @@ const SURFACES: Record<string, string> = {
 
 /** Keys whose Codeo value does not work on black. */
 const OVERRIDES: Partial<Palette> = {
-  // Codeo darkens the current line; on black that is invisible, so lighten it a little.
-  editorLineHighlightBackground: '#0a1016',
+  // Codeo darkens the current line; on black that is invisible, so lighten it a little. Translucent, so
+  // block highlighting boxes show through it; on black it is #0a1016.
+  editorLineHighlightBackground: '#64a0dc1a',
   // Codeo's list hover matches the side bar; give it a faint surface so hovering shows.
   listHoverBackground: '#0a1016',
+  // Block highlighting on black: the same slate and accent, in slightly larger steps so they show on black.
+  ...blockColors({
+    background: '#000000',
+    hue: '#8696a7',
+    step: 0.075,
+    cap: 0.17,
+    border: 0.3,
+    accent: '#82AAFF',
+    focusTint: 0.12,
+  }),
 };
 
 function toMidnight(color: Color): Color {

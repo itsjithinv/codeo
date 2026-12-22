@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file.
 
+## [Unreleased]
+### Added
+- Block highlighting: a rounded box behind each nested block of code, shaded by depth in a neutral slate. The block the cursor is in gets an outline and a faint tint in the theme's accent, drawn as a layer of its own so moving the cursor redraws only that outline. The first or closing line of a block selects that block. It shows with Codeo, Codeo Light and Codeo Midnight, is on by default, and can be turned off with **Codeo: Toggle Block Highlighting** or `codeo.blocks.enabled`. While it's off, none of its code runs
+- Blocks come from `{ }`, `( )` and `[ ]`, HTML, XML and JSX tags, Ruby and shell keyword blocks, and indentation in Python, YAML and CoffeeScript. Brackets in strings, comments and regular expressions are skipped
+- Blocks are found with tree-sitter, the parser VS Code itself ships, in JavaScript, TypeScript, Python, Go, Java, Rust, C++, C#, PHP, Ruby, shell scripts, CSS and PowerShell, and with a light scanner in other languages. Each parser loads the first time a file in its language opens
+- New `codeo.blocks.*` settings: the parser (`treeSitter` or `scanner`), the style (`nested`, or `focus` for only the block the cursor is in), the deepest depth drawn, a box around the whole file, the largest file that gets boxes, one-line blocks, borders only, border width and corner radius, the focus outline, which brackets and tags count, excluded languages, and the colors of each variant (`codeo.blocks.colors.codeo`, `.midnight` and `.light`)
+- New theme colors for block highlighting (`codeo.blocks.depth0Background` to `codeo.blocks.depth10Background`, `codeo.blocks.border`, `codeo.blocks.focusBorder` and `codeo.blocks.focusBackground`), which `workbench.colorCustomizations` can also change
+
+### Changed
+- Codeo now starts with VS Code instead of after other extensions, so boxes and masks appear as soon as a file opens
+- The current line highlight in Codeo Midnight and Codeo Light is now translucent, so block highlighting shows through it. It looks the same as before on the plain editor background. The default of `codeo.lightColors.lineHighlight` changed with it
+
 ## [1.5.1] - 2026-12-22
 ### Fixed
 - Text and icons in every Codeo theme now meet the accessibility contrast guidelines (4.5:1 for text, 3:1 for icons), apart from parts that are meant to be faint, such as line numbers, rulers, whitespace and disabled items:

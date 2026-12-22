@@ -20,6 +20,7 @@ Codeo also hides secrets on screen, so you can share your screen or present with
   - [Codeo Midnight](#codeo-midnight)
   - [Agents window](#agents-window)
 - [Features](#features)
+  - [Block highlighting](#block-highlighting)
   - [Comment tags](#comment-tags)
   - [Hide .env values](#hide-env-values)
   - [Hide secrets in config files](#hide-secrets-in-config-files)
@@ -74,6 +75,36 @@ Every Codeo theme also applies to VS Code's Agents window, where you start and f
 The Agents window only loads extensions that say they support it. Before 1.5.0, Codeo did not, so the window used VS Code's default gray theme. If you see that gray, update Codeo.
 
 # Features
+
+## Block highlighting
+
+Codeo draws a rounded box behind each nested block of code, so you can see at a glance where a function, loop, object or element starts and ends. Each depth is a step deeper in a neutral slate (grey in Codeo Light) with one quiet border. The theme's accent (blue in Codeo) is kept for focus: the block the cursor is in gets a 2 px accent outline and a faint accent tint, so you can see where you are inside the nesting. Blocks inside the focused one keep their own boxes. Putting the cursor on a block's first line, such as `for (…) {`, or on its closing line selects that block.
+
+It shows only with Codeo, Codeo Light and Codeo Midnight, and it's on by default. Turn it off or on with **Codeo: Toggle Block Highlighting**, or with `codeo.blocks.enabled`. While it's off, none of its code runs.
+
+A block is the content between `{ }`, `( )` or `[ ]`, between an HTML, XML or JSX tag and its end tag, between a Ruby or shell header and its closing `end`, `done`, `fi` or `esac`, or, in Python, YAML and CoffeeScript, the lines indented under a line. Brackets inside strings, comments and regular expressions don't count.
+
+Blocks come from a full parser, [tree-sitter](https://tree-sitter.github.io/), in JavaScript, TypeScript (and JSX/TSX), Python, Go, Java, Rust, C++, C#, PHP, Ruby, shell scripts, CSS and PowerShell. Codeo uses the same parser builds VS Code itself ships. Each language's parser loads the first time you open a file in it; until then, and in every other language, a light scanner of Codeo's own finds the blocks. Set `codeo.blocks.parser` to `scanner` to use the scanner everywhere.
+
+You can change:
+
+- **Parser:** `codeo.blocks.parser` is `treeSitter` (the default) or `scanner`.
+- **Style:** `codeo.blocks.style` is `nested` (every block gets a box) or `focus` (only the block the cursor is in does).
+- **Which blocks get boxes:** the deepest depth drawn (`codeo.blocks.maxDepth`), one-line blocks (`codeo.blocks.singleLineBlocks`), which brackets and tags count, a box around the whole file (`codeo.blocks.fileBlock`), languages to leave alone (`codeo.blocks.excludedLanguages`), and the largest file that gets boxes (`codeo.blocks.maxFileSize`).
+- **How they look:** borders only (`codeo.blocks.backgrounds`), border width and corner radius, and the focus outline (`codeo.blocks.highlightFocused`).
+- **Colors:** each variant has its own colors setting, `codeo.blocks.colors.codeo`, `codeo.blocks.colors.midnight` or `codeo.blocks.colors.light`. It holds a background for each depth (`depth0` is the box around the whole file, when `codeo.blocks.fileBlock` is on), plus `border`, `focusBorder` and `focusBackground` (the tint over the focused block; keep it translucent so its own depth color shows). Any CSS color works, including `linear-gradient(...)`. Colors left at their default follow the theme.
+
+The first time it shows, Codeo offers to hide indent guides and bracket pair guides, show inlay hints only while you hold Ctrl+Alt, and turn off word wrap. Those settings get in the way of the boxes, and Codeo changes them only if you agree.
+
+**Limits:**
+
+- Boxes are measured in characters, so they go out of line with word wrap, inlay hints, double-width characters (such as Chinese or Korean) and proportional fonts.
+- Lines with CodeLens links above them leave a small gap in the boxes, such as the **Show** links of masked secrets.
+- Masked secrets are measured at the length of the mask, so boxes fit what you see whether a value is shown or hidden.
+- In languages without a tree-sitter parser, blocks are found by a light scanner, since VS Code doesn't share its syntax tokens with extensions. Unusual code can confuse it, such as a regular expression that holds brackets and comes right after a `)`.
+- The parsers make Codeo a larger download (about 2 MB, 24 MB once installed). They load only when a file in their language is opened.
+- In very large files, finding blocks takes longer with tree-sitter than with the scanner: about 0.2 s the first time for a 1.4 MB file, and about 80 ms after each pause in typing, against 40 ms for the scanner. Files of ordinary size take a few milliseconds either way.
+- Files over 1 MB don't get boxes, to keep typing fast. Change this with `codeo.blocks.maxFileSize`.
 
 ## Comment tags
 
@@ -170,6 +201,21 @@ Run **Codeo: Open Settings** from the Command Palette, or click the gear next to
 | `codeo.presentation.hideMinimap` | `true` | Hide the minimap while presenting |
 | `codeo.presentation.hideSideBar` | `true` | Close the side bar while presenting |
 | `codeo.presentation.hideActivityBar` | `false` | Hide the activity bar while presenting |
+| `codeo.blocks.enabled` | `true` | Draw boxes behind nested blocks in the Codeo themes |
+| `codeo.blocks.parser` | `treeSitter` | `treeSitter` uses a full parser where Codeo has one; `scanner` uses the light scanner everywhere |
+| `codeo.blocks.style` | `nested` | `nested` boxes every block; `focus` only the block the cursor is in |
+| `codeo.blocks.maxDepth` | `10` | Deepest block with a box; `0` draws only the whole-file box, `-1` none |
+| `codeo.blocks.fileBlock` | `false` | Also draw a box around the whole file |
+| `codeo.blocks.highlightFocused` | `true` | Outline and tint the block the cursor is in (`nested` style) |
+| `codeo.blocks.singleLineBlocks` | `false` | Also draw blocks whose content fits on one line |
+| `codeo.blocks.backgrounds` | `true` | Fill the boxes; off draws borders only |
+| `codeo.blocks.borderWidth` | `1` | Border width in pixels |
+| `codeo.blocks.focusBorderWidth` | `2` | Border width of the focused block in pixels |
+| `codeo.blocks.borderRadius` | `4` | Corner radius in pixels |
+| `codeo.blocks.curlyBrackets`, `roundBrackets`, `squareBrackets`, `tags`, `indentation` | `true` | Which constructs make blocks |
+| `codeo.blocks.excludedLanguages` | `plaintext`, `markdown` and other text formats | Languages that never get boxes |
+| `codeo.blocks.maxFileSize` | `1024` | Largest file, in KB, that gets boxes |
+| `codeo.blocks.colors.codeo`, `.midnight`, `.light` | theme colors | Block colors per variant |
 
 Each of `codeo.darkColors` and `codeo.lightColors` has `fixmeTag`, `todoTag`, `noteTag`, `true`, `false`, `cursor`, `selection` and `lineHighlight`.
 
@@ -229,6 +275,7 @@ The themes are generated from TypeScript in `src/`:
 - **Token colors per language:** `src/configs/token-colors/`
 - **Comment tag and Kotlin grammar injections:** `src/build-grammars.ts`
 - **Extension code (secret masking, presentation mode and settings):** `src/extension/`
+- **Block highlighting:** `src/extension/blocks/`: the scanner (`finder/`), tree-sitter parsing (`syntax-tree/`), box layout (`layout/`) and drawing (`render/`). `src/build-parsers.ts` copies the tree-sitter files to `dist/wasm`, and `src/build-bundle.ts` bundles the code for desktop and the web
 
 ```bash
 npm install
@@ -239,6 +286,12 @@ npm run build
 ```
 
 `npm run build` writes the theme JSON files to `themes/`, the grammar injections to `syntaxes/`, and the bundled extension code to `dist/`.
+
+To run the unit tests:
+
+```bash
+npm test
+```
 
 To try your changes in VS Code for the Web:
 
