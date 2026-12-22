@@ -2,7 +2,7 @@
 
 All notable changes to this project will be documented in this file.
 
-## [Unreleased]
+## [1.6.0] - 2026-12-22
 ### Added
 - Block highlighting: a rounded box behind each nested block of code, shaded by depth in a neutral slate. The block the cursor is in gets an outline and a faint tint in the theme's accent, drawn as a layer of its own so moving the cursor redraws only that outline. The first or closing line of a block selects that block. It shows with Codeo, Codeo Light and Codeo Midnight, is on by default, and can be turned off with **Codeo: Toggle Block Highlighting** or `codeo.blocks.enabled`. While it's off, none of its code runs
 - Blocks come from `{ }`, `( )` and `[ ]`, HTML, XML and JSX tags, Ruby and shell keyword blocks, and indentation in Python, YAML and CoffeeScript. Brackets in strings, comments and regular expressions are skipped

@@ -2,7 +2,7 @@
   "name": "codeo",
   "displayName": "Codeo Theme: Hide Secrets & Highlight Code Blocks",
   "description": "Dark, light and OLED black theme for VS Code and Cursor. Hides .env values, passwords and API keys while you share your screen, highlights nested code blocks, and colors TODO, FIXME and NOTE comments.",
-  "version": "1.5.1",
+  "version": "1.6.0",
   "publisher": "JithinVijayan",
   "license": "MIT",
   "homepage": "https://jithin.dev/codeo-vscode-theme",
